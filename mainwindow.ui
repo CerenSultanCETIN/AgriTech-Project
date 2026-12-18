@@ -1,0 +1,5251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1045</width>
+    <height>722</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>650</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>AgriTech - Plant Health Analysis</string>
+  </property>
+  <property name="windowIcon">
+   <iconset theme="face-cool">
+    <normaloff>.</normaloff>.</iconset>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QGridLayout" name="gridLayout_2">
+    <item row="0" column="0" colspan="2">
+     <widget class="QFrame" name="headerFrame">
+      <property name="minimumSize">
+       <size>
+        <width>75</width>
+        <height>75</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: #173E2B;
+ border-radius: 10px;
+</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::NoFrame</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <widget class="QLabel" name="tittleLabel">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>10</y>
+         <width>1101</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: white;
+font-size: 28px;
+font-weight: bold;</string>
+       </property>
+       <property name="text">
+        <string>🌱AgriTech</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="subtitleLabel">
+       <property name="geometry">
+        <rect>
+         <x>30</x>
+         <y>40</y>
+         <width>1111</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: #BCE9C6;
+font-size: 13px;</string>
+       </property>
+       <property name="text">
+        <string>Intelligent Plant Health System</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+    <item row="1" column="0">
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumSize">
+       <size>
+        <width>220</width>
+        <height>220</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: #E3EDE3;</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::NoFrame</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="dashboardButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B; font-size: 13px;</string>
+         </property>
+         <property name="text">
+          <string>Dashboard</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="generatorButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B; font-size: 13px;</string>
+         </property>
+         <property name="text">
+          <string>Data Generator</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="historyButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B; font-size: 13px;</string>
+         </property>
+         <property name="text">
+          <string>Measurement History</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="modelAnalysisButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B; font-size: 13px;</string>
+         </property>
+         <property name="text">
+          <string>Model Analysis</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="riskPredictionButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B; font-size: 13px;</string>
+         </property>
+         <property name="text">
+          <string>Risk Prediction</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="plantAnalysisButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B; font-size: 13px;</string>
+         </property>
+         <property name="text">
+          <string>Plant Analysis</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="reportsButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B; font-size: 13px;</string>
+         </property>
+         <property name="text">
+          <string>	Reports</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="1" column="1">
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="currentIndex">
+       <number>3</number>
+      </property>
+      <widget class="QWidget" name="dashboardPage">
+       <layout class="QGridLayout" name="gridLayout">
+        <item row="0" column="0">
+         <widget class="QFrame" name="dashboardHeaderFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>50</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_11">
+           <item row="0" column="0">
+            <widget class="QLabel" name="dashboardTitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 20px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Plant Health Dashboard</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="greenhouseFilterLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Select Greenhouse:</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="dashboardSubtitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Overview of synthetic plant health data.</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QComboBox" name="greenhouseComboBox">
+             <property name="layoutDirection">
+              <enum>Qt::LeftToRight</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">
+QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>Greenhouse 1</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Greenhouse 2</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Greenhouse 3</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QFrame" name="staticsFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>150</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_10">
+           <item row="2" column="1">
+            <widget class="QFrame" name="healthyFrame">
+             <property name="styleSheet">
+              <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::StyledPanel</enum>
+             </property>
+             <property name="frameShadow">
+              <enum>QFrame::Raised</enum>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_3">
+              <item>
+               <widget class="QLabel" name="healthyTitleLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>Healthy Measurements</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="healthyValueLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 30px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>-</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="healthyDescriptionLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                </property>
+                <property name="text">
+                 <string>Measurements without identified risk</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="2" column="2">
+            <widget class="QFrame" name="riskFrame">
+             <property name="styleSheet">
+              <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::StyledPanel</enum>
+             </property>
+             <property name="frameShadow">
+              <enum>QFrame::Raised</enum>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_4">
+              <item>
+               <widget class="QLabel" name="riskTitleLabel">
+                <property name="acceptDrops">
+                 <bool>false</bool>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>At Risk Measurements</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="riskValueLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 30px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>-</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="riskDescriptionLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                </property>
+                <property name="text">
+                 <string>Measurements with identified risk</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QFrame" name="totalRecordsFrame">
+             <property name="styleSheet">
+              <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::StyledPanel</enum>
+             </property>
+             <property name="frameShadow">
+              <enum>QFrame::Raised</enum>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_2">
+              <item>
+               <widget class="QLabel" name="totalRecordsTitleLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>Total Valid Measurements</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="totalRecordsValueLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 30px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>-</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="totalRecordsDescriptionLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                </property>
+                <property name="text">
+                 <string>Records after data cleaning</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="0" column="0" colspan="3">
+            <widget class="QLabel" name="statisticsTitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Measurement Statistics</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0" colspan="3">
+            <widget class="QLabel" name="statisticsSubtitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Summary of valid measurements for the selected greenhouse.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QFrame" name="environmentalFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_9">
+           <item row="2" column="0">
+            <layout class="QHBoxLayout" name="horizontalLayout">
+             <item>
+              <widget class="QFrame" name="airTempFrame">
+               <property name="styleSheet">
+                <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QGridLayout" name="gridLayout_3">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="airTempTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-weight: bold;
+font-size: 14px;</string>
+                  </property>
+                  <property name="text">
+                   <string>🌡️ Air Temperature</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="airTempValueLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 22px;
+font-weight: bold;
+background-color: transparent;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="airHumidityFrame">
+               <property name="styleSheet">
+                <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QGridLayout" name="gridLayout_4">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="airHumidityTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-weight: bold;
+font-size: 14px;</string>
+                  </property>
+                  <property name="text">
+                   <string>💧 Air Humidity</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="airHumidityValueLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 22px;
+font-weight: bold;
+background-color: transparent;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="soilMoistureFrame">
+               <property name="styleSheet">
+                <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QGridLayout" name="gridLayout_5">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="soilMoistureTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-weight: bold;
+font-size: 14px;</string>
+                  </property>
+                  <property name="text">
+                   <string>🌱 Soil Moisture</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="soilMoistureValueLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 22px;
+font-weight: bold;
+background-color: transparent;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="soilTempFrame">
+               <property name="styleSheet">
+                <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QGridLayout" name="gridLayout_6">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="soilTempTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-weight: bold;
+font-size: 14px;</string>
+                  </property>
+                  <property name="text">
+                   <string>🌡️ Soil Temperature</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="soilTempValueLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 22px;
+font-weight: bold;
+background-color: transparent;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="soilPhFrame">
+               <property name="styleSheet">
+                <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QGridLayout" name="gridLayout_7">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="soilPhTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-weight: bold;
+font-size: 14px;</string>
+                  </property>
+                  <property name="text">
+                   <string>🧪 Soil pH</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="soilPhValueLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 22px;
+font-weight: bold;
+background-color: transparent;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="lightFrame">
+               <property name="styleSheet">
+                <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+               <layout class="QGridLayout" name="gridLayout_8">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="lightTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-weight: bold;
+font-size: 14px;</string>
+                  </property>
+                  <property name="text">
+                   <string>🌞Light Intensity</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="lightValueLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 22px;
+font-weight: bold;
+background-color: transparent;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="environmentalSubtitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Most recent valid measurements for the selected greenhouse.</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="0">
+            <widget class="QLabel" name="environmentalTitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Latest Environmental Measurements</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QFrame" name="trendsFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="acceptDrops">
+           <bool>false</bool>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::RightToLeft</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_20">
+           <item>
+            <widget class="QLabel" name="trendsTitleLabel">
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>20</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Environmental Trends</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_2">
+             <property name="spacing">
+              <number>20</number>
+             </property>
+             <item>
+              <widget class="QFrame" name="airHumidityChartFrame">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: #FFFFFF;
+border-radius: 10px;</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="airTempChartFrame">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: #FFFFFF;
+border-radius: 10px;</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="soilMoistureChartFrame">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: #FFFFFF;
+border-radius: 10px;</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Raised</enum>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="historyPage">
+       <layout class="QGridLayout" name="gridLayout_32">
+        <item row="0" column="0">
+         <widget class="QFrame" name="historyHeaderFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_25">
+           <item row="0" column="0">
+            <widget class="QLabel" name="historyTitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 24px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Measurement History</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="historySubtitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>View and filter stored environmental measurements.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QFrame" name="historyFilterFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>200</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QFrame#historyFilterFrame {
+    background-color: #E3EDE3;
+    border-radius: 5px;
+}
+
+QComboBox, QDateEdit {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #246344;
+    selection-color: #FFFFFF;
+}</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_31">
+           <item row="0" column="0">
+            <layout class="QGridLayout" name="gridLayout_27">
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <item row="5" column="1">
+              <widget class="QLabel" name="historyEndDateLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>End Date</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="1">
+              <widget class="QComboBox" name="historyPlantTypeComboBox">
+               <property name="styleSheet">
+                <string notr="true">QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+               </property>
+               <item>
+                <property name="text">
+                 <string>All Plants</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Tomato</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Cucumber</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Pepper</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item row="4" column="2">
+              <widget class="QComboBox" name="historyGrowthStageComboBox">
+               <property name="styleSheet">
+                <string notr="true">QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+               </property>
+               <item>
+                <property name="text">
+                 <string>All Stages</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Seedling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Vegetative</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Flowering</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Fruiting</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <widget class="QLabel" name="historyPlantTypeLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Plant Type</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="6" column="2">
+              <widget class="QComboBox" name="historyRiskStatusComboBox">
+               <property name="styleSheet">
+                <string notr="true">QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+               </property>
+               <item>
+                <property name="text">
+                 <string>All</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Healthy</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>At Risk</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item row="4" column="0">
+              <widget class="QComboBox" name="historyGreenhouseComboBox">
+               <property name="styleSheet">
+                <string notr="true">QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+               </property>
+               <item>
+                <property name="text">
+                 <string>All Greenhouses</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Greenhouse 1</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Greenhouse 2</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Greenhouse 3</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item row="3" column="0">
+              <widget class="QLabel" name="historyGreenhouseLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Greenhouse</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="6" column="1">
+              <widget class="QDateEdit" name="historyEndDateEdit">
+               <property name="layoutDirection">
+                <enum>Qt::LeftToRight</enum>
+               </property>
+               <property name="displayFormat">
+                <string>dd.MM.yyyy</string>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="2">
+              <widget class="QLabel" name="historyGrowthStageLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Growth Stage</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="5" column="2">
+              <widget class="QLabel" name="historyRiskStatusLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Risk Status</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="0" colspan="3">
+              <widget class="QLabel" name="historyFilterTitleLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 24px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Data Filters</string>
+               </property>
+              </widget>
+             </item>
+             <item row="5" column="0">
+              <widget class="QLabel" name="historyStartDateLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Start Date</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="6" column="0">
+              <widget class="QDateEdit" name="historyStartDateEdit">
+               <property name="displayFormat">
+                <string>dd.MM.yyyy</string>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="7" column="0" colspan="3">
+              <layout class="QGridLayout" name="gridLayout_30">
+               <property name="sizeConstraint">
+                <enum>QLayout::SetDefaultConstraint</enum>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <item row="0" column="2">
+                <widget class="QPushButton" name="resetHistoryFiltersButton">
+                 <property name="styleSheet">
+                  <string notr="true">QPushButton {
+    background-color: #246344;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+	padding: 5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>Reset Filters</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QPushButton" name="applyHistoryFiltersButton">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">QPushButton {
+    background-color: #246344;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+ 	padding: 5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}</string>
+                 </property>
+                 <property name="text">
+                  <string>Apply Filters</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="0">
+                <spacer name="horizontalSpacer_2">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeType">
+                  <enum>QSizePolicy::Preferred</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item row="0" column="3">
+                <spacer name="horizontalSpacer_3">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeType">
+                  <enum>QSizePolicy::Preferred</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="historyFilterSubtitleLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #54765D;
+font-size: 12px;</string>
+               </property>
+               <property name="text">
+                <string>Filter measurements by date, greenhouse and plant information.</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QFrame" name="historyDataFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_21">
+           <item>
+            <widget class="QLabel" name="historyDataTitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 24px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Stored Measurements</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="historyDataSubtitleLabel">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>View historical environmental measurements.</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_10">
+             <item>
+              <widget class="QLabel" name="historyRecordCountLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #54765D;
+font-size: 12px;</string>
+               </property>
+               <property name="text">
+                <string>Total Records: 0</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_4">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="historyDataSourceLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #54765D;
+font-size: 12px;</string>
+               </property>
+               <property name="text">
+                <string>Data Source: Synthetic</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="historyTableWidget">
+             <property name="styleSheet">
+              <string notr="true">QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F2F6F1;
+    gridline-color: #DCE5DC;
+    color: #173E2B;
+    border: 1px solid #DCE5DC;
+}
+
+QHeaderView::section {
+    background-color: #246344;
+    color: white;
+    font-weight: bold;
+    padding: 5px;
+    border: none;
+}</string>
+             </property>
+             <property name="editTriggers">
+              <set>QAbstractItemView::NoEditTriggers</set>
+             </property>
+             <property name="alternatingRowColors">
+              <bool>true</bool>
+             </property>
+             <property name="selectionBehavior">
+              <enum>QAbstractItemView::SelectRows</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="historyStatusLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Status: No measurements available.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="modelAnalysisPage">
+       <layout class="QGridLayout" name="gridLayout_13">
+        <item row="2" column="0">
+         <widget class="QFrame" name="modelComparisonFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>220</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <widget class="QLabel" name="modelComparisonTitleLabel">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>10</y>
+             <width>221</width>
+             <height>17</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Performance Comparison</string>
+           </property>
+          </widget>
+          <widget class="QLabel" name="modelComparisonSubtitleLabel">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>30</y>
+             <width>321</width>
+             <height>17</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #54765D;
+font-size: 12px;</string>
+           </property>
+           <property name="text">
+            <string>Compare the performance of plant health prediction models.</string>
+           </property>
+          </widget>
+          <widget class="QFrame" name="modelComparisonChartFrame">
+           <property name="geometry">
+            <rect>
+             <x>9</x>
+             <y>49</y>
+             <width>761</width>
+             <height>161</height>
+            </rect>
+           </property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: #FFFFFF;
+border-radius: 10px;</string>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <property name="frameShadow">
+            <enum>QFrame::Raised</enum>
+           </property>
+          </widget>
+         </widget>
+        </item>
+        <item row="0" column="0">
+         <widget class="QFrame" name="modelPerformanceFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>200</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <widget class="QLabel" name="modelPerformanceTitleLabel">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>10</y>
+             <width>251</width>
+             <height>17</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Model Performance</string>
+           </property>
+          </widget>
+          <widget class="QLabel" name="modelPerformanceSubtitleLabel">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>30</y>
+             <width>321</width>
+             <height>17</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #54765D;
+font-size: 12px;</string>
+           </property>
+           <property name="text">
+            <string>Evaluate prediction models using the generated dataset.</string>
+           </property>
+          </widget>
+          <widget class="QLabel" name="modelRecordCountLabel">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>60</y>
+             <width>171</width>
+             <height>17</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #54765D;
+font-size: 12px;</string>
+           </property>
+           <property name="text">
+            <string>Available Records: 0</string>
+           </property>
+          </widget>
+          <widget class="QLabel" name="modelStatusLabel">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>170</y>
+             <width>741</width>
+             <height>17</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #54765D;
+font-size: 12px;</string>
+           </property>
+           <property name="text">
+            <string>Status: Waiting for analysis.</string>
+           </property>
+          </widget>
+          <widget class="QPushButton" name="runAnalysisButton">
+           <property name="geometry">
+            <rect>
+             <x>540</x>
+             <y>20</y>
+             <width>171</width>
+             <height>41</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #246344;
+    color: #FFFFFF;
+    font-weight: bold;
+    border-radius: 10px;
+	padding:1px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}</string>
+           </property>
+           <property name="text">
+            <string>Run Analysis</string>
+           </property>
+          </widget>
+          <widget class="QWidget" name="layoutWidget">
+           <property name="geometry">
+            <rect>
+             <x>20</x>
+             <y>79</y>
+             <width>741</width>
+             <height>91</height>
+            </rect>
+           </property>
+           <layout class="QHBoxLayout" name="horizontalLayout_3">
+            <property name="spacing">
+             <number>30</number>
+            </property>
+            <property name="leftMargin">
+             <number>60</number>
+            </property>
+            <property name="rightMargin">
+             <number>60</number>
+            </property>
+            <item>
+             <widget class="QFrame" name="decisionTreeFrame">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Raised</enum>
+              </property>
+              <widget class="QWidget" name="">
+               <property name="geometry">
+                <rect>
+                 <x>30</x>
+                 <y>10</y>
+                 <width>111</width>
+                 <height>78</height>
+                </rect>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_22">
+                <item>
+                 <widget class="QLabel" name="decisionTreeTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                  </property>
+                  <property name="text">
+                   <string>🌳 Decision Tree</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="decisionTreeValueLabel">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 30px;
+font-weight: bold;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="decisionTreeDescriptionLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                  </property>
+                  <property name="text">
+                   <string>Prediction Accuracy</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="knnFrame">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Raised</enum>
+              </property>
+              <widget class="QWidget" name="">
+               <property name="geometry">
+                <rect>
+                 <x>30</x>
+                 <y>10</y>
+                 <width>110</width>
+                 <height>78</height>
+                </rect>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_23">
+                <item>
+                 <widget class="QLabel" name="knnTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                  </property>
+                  <property name="text">
+                   <string>🔍 kNN</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="knnValueLabel">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 30px;
+font-weight: bold;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="knnDescriptionLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                  </property>
+                  <property name="text">
+                   <string>Prediction Accuracy</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="svmFrame">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Raised</enum>
+              </property>
+              <widget class="QWidget" name="">
+               <property name="geometry">
+                <rect>
+                 <x>40</x>
+                 <y>10</y>
+                 <width>110</width>
+                 <height>78</height>
+                </rect>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_24">
+                <item>
+                 <widget class="QLabel" name="svmTitleLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                  </property>
+                  <property name="text">
+                   <string>📊 SVM</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="svmValueLabel">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">color: #43845C;
+font-size: 30px;
+font-weight: bold;</string>
+                  </property>
+                  <property name="text">
+                   <string>-</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="svmDescriptionLabel">
+                  <property name="styleSheet">
+                   <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                  </property>
+                  <property name="text">
+                   <string>Prediction Accuracy</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QFrame" name="modelResultsFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <widget class="QLabel" name="modelResultsTitleLabel">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>10</y>
+             <width>351</width>
+             <height>20</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Analysis Results</string>
+           </property>
+          </widget>
+          <widget class="QWidget" name="layoutWidget">
+           <property name="geometry">
+            <rect>
+             <x>10</x>
+             <y>30</y>
+             <width>779</width>
+             <height>81</height>
+            </rect>
+           </property>
+           <layout class="QHBoxLayout" name="horizontalLayout_4">
+            <property name="spacing">
+             <number>30</number>
+            </property>
+            <property name="leftMargin">
+             <number>60</number>
+            </property>
+            <property name="rightMargin">
+             <number>60</number>
+            </property>
+            <item>
+             <widget class="QFrame" name="bestModelFrame">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>210</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Raised</enum>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_8">
+               <item>
+                <widget class="QLabel" name="bestModelTitleLabel">
+                 <property name="styleSheet">
+                  <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                 </property>
+                 <property name="text">
+                  <string>🏆 Best Performing Model</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="bestModelValueLabel">
+                 <property name="styleSheet">
+                  <string notr="true">color: #43845C;
+font-size: 20px;
+font-weight: bold;</string>
+                 </property>
+                 <property name="text">
+                  <string>-</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="bestScoreFrame">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Raised</enum>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_9">
+               <item>
+                <widget class="QLabel" name="bestScoreTitleLabel">
+                 <property name="styleSheet">
+                  <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                 </property>
+                 <property name="text">
+                  <string>🎯 Best F1-Score</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="bestScoreValueLabel">
+                 <property name="styleSheet">
+                  <string notr="true">color: #43845C;
+font-size: 24px;
+font-weight: bold;</string>
+                 </property>
+                 <property name="text">
+                  <string>-</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="analysisSummaryFramelabe">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>260</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Raised</enum>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_10">
+               <item>
+                <widget class="QLabel" name="analysisSummaryTitleLabel">
+                 <property name="styleSheet">
+                  <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                 </property>
+                 <property name="text">
+                  <string>Analysis Summary</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="analysisSummaryValueLabel">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                 </property>
+                 <property name="text">
+                  <string>No analysis performed yet.</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="riskPredictionPage">
+       <widget class="QFrame" name="predictionHeaderFrame">
+        <property name="geometry">
+         <rect>
+          <x>-1</x>
+          <y>-1</y>
+          <width>801</width>
+          <height>61</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QLabel" name="predictionTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>181</width>
+           <height>31</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 24px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Risk Prediction</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="predictionSubtitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>40</y>
+           <width>391</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>Predict plant health risk based on environmental measurements.</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="predictionInputFrame">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>70</y>
+          <width>801</width>
+          <height>321</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QFrame#predictionInputFrame {
+    background-color: #E3EDE3;
+    border-radius: 5px;
+}
+
+QSpinBox, QDoubleSpinBox, QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+QComboBox {
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QLabel" name="predictionInputTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>281</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Environmental Measurements</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="predictionInputSubtitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>301</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>Enter the current environmental conditions.</string>
+         </property>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>60</y>
+           <width>781</width>
+           <height>201</height>
+          </rect>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_12">
+          <item row="0" column="0">
+           <widget class="QLabel" name="predictionAirTempLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>🌡️ Air Temperature (°C)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="predictionAirHumidityLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>💧 Air Humidity (%)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="predictionSoilMoistureLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>🌱 Soil Moisture (%)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QDoubleSpinBox" name="predictionAirTempSpinBox">
+            <property name="minimum">
+             <double>-20.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>60.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>5.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>25.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QDoubleSpinBox" name="predictionAirHumiditySpinBox">
+            <property name="maximum">
+             <double>100.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>60.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QDoubleSpinBox" name="predictionSoilMoistureSpinBox">
+            <property name="maximum">
+             <double>100.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>45.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="predictionSoilTempLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>🌡️ Soil Temperature (°C)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLabel" name="predictionSoilPhLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>🧪 Soil pH</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QLabel" name="predictionLightLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>🌞 Light Intensity (lux)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QDoubleSpinBox" name="predictionSoilTempSpinBox">
+            <property name="minimum">
+             <double>-10.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>60.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>5.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>22.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QDoubleSpinBox" name="predictionSoilPhSpinBox">
+            <property name="maximum">
+             <double>14.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>14.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="2">
+           <widget class="QSpinBox" name="predictionLightSpinBox">
+            <property name="maximum">
+             <number>100000</number>
+            </property>
+            <property name="singleStep">
+             <number>100</number>
+            </property>
+            <property name="value">
+             <number>12000</number>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="predictionLeafWetnessLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>🍃 Leaf Wetness</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QLabel" name="predictionTimeOfDayLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>🕒 Time of Day</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="2">
+           <widget class="QLabel" name="predictionPlantTypeLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>🌱 Plant Type</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QComboBox" name="predictionLeafWetnessComboBox">
+            <item>
+             <property name="text">
+              <string>Dry</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Wet</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QComboBox" name="predictionTimeOfDayComboBox">
+            <item>
+             <property name="text">
+              <string>Day</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Night</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="5" column="2">
+           <widget class="QComboBox" name="predictionPlantTypeComboBox">
+            <item>
+             <property name="text">
+              <string>Tomato</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Pepper</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Cucumber
+</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>110</x>
+           <y>270</y>
+           <width>561</width>
+           <height>51</height>
+          </rect>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_5">
+          <item>
+           <widget class="QPushButton" name="predictRiskButton">
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #246344;
+    color: #FFFFFF;
+    font-weight: bold;
+    border-radius: 5px;
+	padding:5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}</string>
+            </property>
+            <property name="text">
+             <string>Predict Risk</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="resetPredictionButton">
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #246344;
+    color: #FFFFFF;
+    font-weight: bold;
+    border-radius: 5px;
+	padding:5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}</string>
+            </property>
+            <property name="text">
+             <string>Reset Values</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="predictionResultsFrame">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>400</y>
+          <width>801</width>
+          <height>221</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QLabel" name="predictionResultsTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>231</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Prediction Results</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="predictionResultsSubtitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>321</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>View the predicted plant health status.</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="predictionStatusLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>200</y>
+           <width>781</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>Status: Waiting for prediction.</string>
+         </property>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>12</x>
+           <y>60</y>
+           <width>771</width>
+           <height>121</height>
+          </rect>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_6">
+          <item>
+           <widget class="QFrame" name="predictedHealthFrame">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_5">
+             <item>
+              <widget class="QLabel" name="predictedHealthTitleLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>🌱 Plant Health Status</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="predictedHealthValueLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #43845C;
+font-size: 28px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>-</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="predictedHealthDescriptionLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #54765D;
+font-size: 12px;</string>
+               </property>
+               <property name="text">
+                <string>Predicted Health Condition</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_12">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Preferred</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QFrame" name="predictionModelFrame">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_6">
+             <item>
+              <widget class="QLabel" name="predictionModelTitleLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>🤖 Prediction Model</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="predictionModelValueLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #43845C;
+font-size: 28px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>-</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="predictionModelDescriptionLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #54765D;
+font-size: 12px;</string>
+               </property>
+               <property name="text">
+                <string>Selected Prediction Model</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_13">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Preferred</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QFrame" name="riskAssessmentFrame">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_7">
+             <item>
+              <widget class="QLabel" name="riskAssessmentTitleLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Risk Assessment</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="riskAssessmentValueLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #54765D;
+font-size: 12px;</string>
+               </property>
+               <property name="text">
+                <string>No prediction performed yet.</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="plantAnalysisPage">
+       <widget class="QFrame" name="plantAnalysisHeaderFrame">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>791</width>
+          <height>61</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;
+</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QLabel" name="plantAnalysisTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>171</width>
+           <height>31</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 24px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Plant Analysis</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="plantAnalysisSubtitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>40</y>
+           <width>341</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>Analyze plant leaf images to identify visible color changes.</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="plantImageFrame">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>70</y>
+          <width>791</width>
+          <height>271</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QLabel" name="plantImageTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>191</width>
+           <height>21</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Leaf Image Analysis</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_5">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>411</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>Upload a leaf image to start the analysis.</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_4">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>250</y>
+           <width>311</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>Status: Waiting for image upload.</string>
+         </property>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>50</y>
+           <width>761</width>
+           <height>151</height>
+          </rect>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_7">
+          <item>
+           <spacer name="horizontalSpacer_15">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Preferred</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QFrame" name="frameoriginalImageFrame">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">background-color: #FFFFFF;
+border-radius: 10px;</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_11">
+             <item>
+              <widget class="QLabel" name="originalImageTitleLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Original Image</string>
+               </property>
+               <property name="scaledContents">
+                <bool>false</bool>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="originalImageLabel">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: #F2F6F1;
+color: #54765D;
+border: 1px dashed #B8C9B8;
+border-radius: 5px;
+font-size: 14px;</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::NoFrame</enum>
+               </property>
+               <property name="text">
+                <string>&lt;p align=&quot;center&quot;&gt;
+    &lt;img src=&quot;:/icons/image.svg&quot;&gt;
+    &lt;br&gt;
+    &lt;span style=&quot;color:#54765D; font-size:14px;&quot;&gt;
+        No image uploaded
+    &lt;/span&gt;
+&lt;/p&gt;</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_14">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Preferred</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QFrame" name="analyzedImageFrame">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">background-color: #FFFFFF;
+border-radius: 10px;</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_12">
+             <item>
+              <widget class="QLabel" name="analyzedImageTitleLabel">
+               <property name="styleSheet">
+                <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+               </property>
+               <property name="text">
+                <string>Analyzed Image</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="analyzedImageLabel">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: #F2F6F1;
+color: #54765D;
+border: 1px dashed #B8C9B8;
+border-radius: 5px;
+font-size: 14px;</string>
+               </property>
+               <property name="text">
+                <string>&lt;p align=&quot;center&quot;&gt;
+    &lt;img src=&quot;:/icons/scan.svg&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
+    &lt;br&gt;
+    &lt;span style=&quot;color:#54765D; font-size:14px;&quot;&gt;
+        No analysis performed
+    &lt;/span&gt;
+&lt;/p&gt;</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_16">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Preferred</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>60</x>
+           <y>210</y>
+           <width>661</width>
+           <height>36</height>
+          </rect>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_8">
+          <item>
+           <widget class="QPushButton" name="uploadImageButton">
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #246344;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}
+
+QPushButton:pressed {
+    background-color: #173E2B;
+}
+
+QPushButton:disabled {
+    background-color: #B8C9B8;
+}</string>
+            </property>
+            <property name="text">
+             <string>Upload Image</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="analyzeImageButton">
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #246344;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}
+
+QPushButton:pressed {
+    background-color: #173E2B;
+}
+
+QPushButton:disabled {
+    background-color: #B8C9B8;
+}</string>
+            </property>
+            <property name="text">
+             <string>Analyze Image</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="clearImageButton">
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+QPushButton:hover {
+    background-color: #D0E0D0;
+}</string>
+            </property>
+            <property name="text">
+             <string>Clear Image</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="plantResultsFrame">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>350</y>
+          <width>791</width>
+          <height>271</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QLabel" name="plantResultsTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>271</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Leaf Analysis Results</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="plantResultsSubtitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>371</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>View the color distribution and visual condition of the leaf.</string>
+         </property>
+        </widget>
+        <widget class="QFrame" name="leafColorDistributionFrame">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>159</y>
+           <width>751</width>
+           <height>101</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Raised</enum>
+         </property>
+         <widget class="QWidget" name="layoutWidget">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>10</y>
+            <width>741</width>
+            <height>91</height>
+           </rect>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_16">
+           <item>
+            <widget class="QLabel" name="leafColorDistributionTitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Leaf Color Distribution</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="leafColorDistributionFrame_2">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::StyledPanel</enum>
+             </property>
+             <property name="frameShadow">
+              <enum>QFrame::Raised</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_3">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>No analysis performed yet.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>50</y>
+           <width>751</width>
+           <height>101</height>
+          </rect>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_9">
+          <property name="spacing">
+           <number>30</number>
+          </property>
+          <property name="leftMargin">
+           <number>60</number>
+          </property>
+          <property name="rightMargin">
+           <number>60</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="greenAreaFrame">
+            <property name="styleSheet">
+             <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <widget class="QWidget" name="layoutWidget">
+             <property name="geometry">
+              <rect>
+               <x>10</x>
+               <y>10</y>
+               <width>151</width>
+               <height>81</height>
+              </rect>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_13">
+              <item>
+               <widget class="QLabel" name="greenAreaTitleLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>🟢 Green Area</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="greenAreaValueLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #43845C;
+font-size: 28px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>-</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="greenAreaDescriptionLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                </property>
+                <property name="text">
+                 <string>Green leaf regions</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="yellowAreaFrame">
+            <property name="styleSheet">
+             <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <widget class="QWidget" name="layoutWidget">
+             <property name="geometry">
+              <rect>
+               <x>20</x>
+               <y>10</y>
+               <width>141</width>
+               <height>81</height>
+              </rect>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_14">
+              <item>
+               <widget class="QLabel" name="yellowAreaTitleLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>🟡 Yellow Area</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="yellowAreaValueLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #C2A124;
+font-size: 28px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>-</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="yellowAreaDescriptionLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                </property>
+                <property name="text">
+                 <string>Yellow leaf regions</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="brownAreaFrame">
+            <property name="styleSheet">
+             <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+            <widget class="QWidget" name="layoutWidget">
+             <property name="geometry">
+              <rect>
+               <x>14</x>
+               <y>10</y>
+               <width>141</width>
+               <height>81</height>
+              </rect>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_15">
+              <item>
+               <widget class="QLabel" name="brownAreaTitleLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>🟤 Brown Area</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="brownAreaValueLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #95603D;
+font-size: 28px;
+font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>-</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="brownAreaDescriptionLabel">
+                <property name="styleSheet">
+                 <string notr="true">color: #54765D;
+font-size: 12px;</string>
+                </property>
+                <property name="text">
+                 <string>Brown leaf regions</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="reportsPage">
+       <widget class="QFrame" name="reportsHeaderFrame">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>791</width>
+          <height>61</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QLabel" name="reportsTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>6</y>
+           <width>241</width>
+           <height>21</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 24px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Reports</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="reportsSubtitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>30</y>
+           <width>431</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #54765D;
+font-size: 12px;</string>
+         </property>
+         <property name="text">
+          <string>Explore environmental patterns and plant health risk analysis.</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="reportSelectionFrame">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>70</y>
+          <width>791</width>
+          <height>131</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QLabel" name="reportSelectionTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>201</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Report Selection</string>
+         </property>
+        </widget>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>38</y>
+           <width>771</width>
+           <height>91</height>
+          </rect>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_14">
+          <item row="0" column="0">
+           <widget class="QLabel" name="reportTopicLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>Analysis Topic</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="reportGreenhouseLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>Greenhouse</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QComboBox" name="comboBox">
+            <property name="styleSheet">
+             <string notr="true">QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+            </property>
+            <item>
+             <property name="text">
+              <string>Temperature and Risk</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Day and Night Analysis</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Monthly and Greenhouse Risk</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Growth Stage Analysis</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Soil Moisture After Irrigation</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Temperature Difference and Risk</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Fungal Risk Analysis</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Feature Importance</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Prediction Performance</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Model Comparison</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="comboBox_2">
+            <property name="styleSheet">
+             <string notr="true">QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+            </property>
+            <item>
+             <property name="text">
+              <string>All Greenhouses</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Greenhouse 1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Greenhouse 2</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Greenhouse 3</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QPushButton" name="generateReportButton">
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #246344;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+	padding:5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}
+
+QPushButton:pressed {
+    background-color: #173E2B;
+}</string>
+            </property>
+            <property name="text">
+             <string>Generate Report</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QPushButton" name="exportReportButton">
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+	padding:5px;
+}
+
+QPushButton:hover {
+    background-color: #D0E0D0;
+}</string>
+            </property>
+            <property name="text">
+             <string>Export Report</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="reportResultsFrameLABE">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>210</y>
+          <width>791</width>
+          <height>411</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #E3EDE3;
+border-radius: 5px;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <widget class="QFrame" name="reportChartContainerFrame">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>39</y>
+           <width>771</width>
+           <height>131</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Raised</enum>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_17">
+          <item>
+           <widget class="QLabel" name="reportChartTitleLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>Analysis Chart</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="reportChartFrame">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">background-color: #FFFFFF;
+border: none;</string>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::StyledPanel</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Raised</enum>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QFrame" name="reportTableFrame">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>179</y>
+           <width>771</width>
+           <height>161</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Raised</enum>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_18">
+          <item>
+           <widget class="QLabel" name="reportTableTitleLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>Detailed Results</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="tableWidget_2">
+            <property name="styleSheet">
+             <string notr="true">QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F2F6F1;
+    gridline-color: #DCE5DC;
+    color: #173E2B;
+    border: 1px solid #DCE5DC;
+}
+
+QHeaderView::section {
+    background-color: #246344;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 5px;
+    border: none;
+}
+
+QTableWidget::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+            </property>
+            <property name="editTriggers">
+             <set>QAbstractItemView::NoEditTriggers</set>
+            </property>
+            <property name="alternatingRowColors">
+             <bool>true</bool>
+            </property>
+            <property name="selectionBehavior">
+             <enum>QAbstractItemView::SelectRows</enum>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QFrame" name="reportSummaryFrame">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>350</y>
+           <width>771</width>
+           <height>61</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QFrame {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+QLabel {
+    background-color: transparent;
+    border: none;
+}</string>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Raised</enum>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_19">
+          <item>
+           <widget class="QLabel" name="reportSummaryTitleLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>Report Summary</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="reportStatusLabel">
+            <property name="styleSheet">
+             <string notr="true">color: #54765D;
+font-size: 12px;</string>
+            </property>
+            <property name="text">
+             <string>Status: Waiting for report generation.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QLabel" name="reportResultsTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>191</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Report Results</string>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="generatorPage">
+       <layout class="QGridLayout" name="gridLayout_24">
+        <item row="0" column="0">
+         <widget class="QFrame" name="generatorHeaderFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_23">
+           <item row="0" column="0">
+            <widget class="QLabel" name="generatorTitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 20px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Synthetic Data Generator</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="generatorSubtitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Generate simulated environmental measurements for plant health analysis.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QFrame" name="generatorSettingsFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">
+QFrame#generatorSettingsFrame {
+    background-color: #E3EDE3;
+    border-radius: 5px;
+}
+
+QComboBox, QSpinBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #246344;
+    selection-color: #FFFFFF;
+    border: 1px solid #246344;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #246344;
+    color: #FFFFFF;
+}</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_20">
+           <item row="3" column="0">
+            <widget class="QLabel" name="measurementIntervalLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Measurement Interval</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="recordCountLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Number of Records</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="0" colspan="3">
+            <spacer name="horizontalSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item row="2" column="0">
+            <widget class="QSpinBox" name="recordCountSpinBox">
+             <property name="minimum">
+              <number>100</number>
+             </property>
+             <property name="maximum">
+              <number>10000</number>
+             </property>
+             <property name="value">
+              <number>2000</number>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QSpinBox" name="missingDataRateSpinBox">
+             <property name="maximum">
+              <number>20</number>
+             </property>
+             <property name="value">
+              <number>3</number>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QComboBox" name="measurementIntervalComboBox">
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #246344;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}
+
+QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>5 minutes</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>10 minutes</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>30 minutes</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>60 minutes</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="0" column="0" colspan="3">
+            <widget class="QLabel" name="generatorSettingsTitleLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 20px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Data Generation Settings</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="2">
+            <widget class="QPushButton" name="clearDataButton">
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #246344;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+	padding:5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}</string>
+             </property>
+             <property name="text">
+              <string>Clear Data</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QPushButton" name="exportCsvButton">
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #246344;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+	padding:5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+}</string>
+             </property>
+             <property name="text">
+              <string>Export CSV</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="plantTypeLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Plant Type</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="2">
+            <widget class="QLabel" name="randomSeedLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Random Seed</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="2">
+            <widget class="QSpinBox" name="randomSeedSpinBox">
+             <property name="maximum">
+              <number>99999</number>
+             </property>
+             <property name="value">
+              <number>42</number>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QLabel" name="greenhouseLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Greenhouse</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLabel" name="missingDataRateLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 14px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Missing Data Rate (%)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="2">
+            <widget class="QComboBox" name="generatorGreenhouseComboBox">
+             <property name="styleSheet">
+              <string notr="true">QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>All Greenhouses</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Greenhouse 1</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Greenhouse 2</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Greenhouse 3</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="6" column="0">
+            <widget class="QPushButton" name="generateDataButton">
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #246344;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+	padding:5px;
+}
+
+QPushButton:hover {
+    background-color: #43845C;
+  padding: 8px;
+}</string>
+             </property>
+             <property name="text">
+              <string>Generate Data</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QComboBox" name="plantTypeComboBox">
+             <property name="styleSheet">
+              <string notr="true">QComboBox {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    border: 1px solid #B8C9B8;
+    border-radius: 5px;
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #173E2B;
+    selection-background-color: #173E2B;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #173E2B;
+    color: #FFFFFF;
+}</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>Tomato</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Cucumber</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Pepper</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QFrame" name="generatedDataFrame">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #E3EDE3;</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_22">
+           <item row="0" column="0" colspan="2">
+            <widget class="QLabel" name="label">
+             <property name="styleSheet">
+              <string notr="true">color: #173E2B;
+font-size: 18px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>Generated Dataset</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="generatedDataSourceLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Data Source: Synthetic</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="generatedRecordCountLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Total Records: 0</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0" colspan="2">
+            <widget class="QTableWidget" name="generatedDataTableWidget">
+             <property name="styleSheet">
+              <string notr="true">QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F2F6F1;
+    gridline-color: #DCE5DC;
+    color: #173E2B;
+    border: 1px solid #DCE5DC;
+}
+
+QHeaderView::section {
+    background-color: #246344;
+    color: white;
+    font-weight: bold;
+    padding: 5px;
+    border: none;
+}</string>
+             </property>
+             <property name="editTriggers">
+              <set>QAbstractItemView::NoEditTriggers</set>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0" colspan="2">
+            <widget class="QLabel" name="generatorStatusLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #54765D;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Status: Waiting for data generation.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

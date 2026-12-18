@@ -1,0 +1,43 @@
+# Qt Creator
+*.user
+*.user.*
+.qtcreator/
+
+# Build files
+/build/
+/build-*/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*_autogen/
+Makefile
+
+# Compiled files
+*.o
+*.obj
+*.exe
+/agritech
+
+# Backup and temporary files
+*.bak
+*.bak.*
+*.tmp
+*.log
+*~
+
+# Runtime data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+raw_data.csv
+cleaned_data.csv
+
+# Credentials
+.env
+.env.*
+*.key
+*.pem
