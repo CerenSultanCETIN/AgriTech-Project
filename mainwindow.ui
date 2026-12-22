@@ -302,7 +302,7 @@ font-size: 13px;</string>
        </sizepolicy>
       </property>
       <property name="currentIndex">
-       <number>3</number>
+       <number>4</number>
       </property>
       <widget class="QWidget" name="dashboardPage">
        <layout class="QGridLayout" name="gridLayout">
@@ -2068,7 +2068,7 @@ QLabel {
               <property name="frameShadow">
                <enum>QFrame::Raised</enum>
               </property>
-              <widget class="QWidget" name="">
+              <widget class="QWidget" name="layoutWidget">
                <property name="geometry">
                 <rect>
                  <x>30</x>
@@ -2157,7 +2157,7 @@ QLabel {
               <property name="frameShadow">
                <enum>QFrame::Raised</enum>
               </property>
-              <widget class="QWidget" name="">
+              <widget class="QWidget" name="layoutWidget">
                <property name="geometry">
                 <rect>
                  <x>30</x>
@@ -2246,7 +2246,7 @@ QLabel {
               <property name="frameShadow">
                <enum>QFrame::Raised</enum>
               </property>
-              <widget class="QWidget" name="">
+              <widget class="QWidget" name="layoutWidget">
                <property name="geometry">
                 <rect>
                  <x>40</x>
@@ -3398,7 +3398,7 @@ font-size: 12px;</string>
           <x>0</x>
           <y>70</y>
           <width>791</width>
-          <height>271</height>
+          <height>241</height>
          </rect>
         </property>
         <property name="styleSheet">
@@ -3429,29 +3429,12 @@ font-weight: bold;</string>
           <string>Leaf Image Analysis</string>
          </property>
         </widget>
-        <widget class="QLabel" name="label_5">
+        <widget class="QLabel" name="plantImageStatusLabel">
          <property name="geometry">
           <rect>
            <x>10</x>
-           <y>30</y>
-           <width>411</width>
-           <height>17</height>
-          </rect>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">color: #54765D;
-font-size: 12px;</string>
-         </property>
-         <property name="text">
-          <string>Upload a leaf image to start the analysis.</string>
-         </property>
-        </widget>
-        <widget class="QLabel" name="label_4">
-         <property name="geometry">
-          <rect>
-           <x>10</x>
-           <y>250</y>
-           <width>311</width>
+           <y>220</y>
+           <width>371</width>
            <height>17</height>
           </rect>
          </property>
@@ -3467,7 +3450,7 @@ font-size: 12px;</string>
          <property name="geometry">
           <rect>
            <x>10</x>
-           <y>50</y>
+           <y>30</y>
            <width>761</width>
            <height>151</height>
           </rect>
@@ -3677,7 +3660,7 @@ font-size: 14px;</string>
          <property name="geometry">
           <rect>
            <x>60</x>
-           <y>210</y>
+           <y>180</y>
            <width>661</width>
            <height>36</height>
           </rect>
@@ -3770,9 +3753,9 @@ QPushButton:hover {
         <property name="geometry">
          <rect>
           <x>0</x>
-          <y>350</y>
+          <y>320</y>
           <width>791</width>
-          <height>271</height>
+          <height>301</height>
          </rect>
         </property>
         <property name="styleSheet">
@@ -3803,30 +3786,13 @@ font-weight: bold;</string>
           <string>Leaf Analysis Results</string>
          </property>
         </widget>
-        <widget class="QLabel" name="plantResultsSubtitleLabel">
-         <property name="geometry">
-          <rect>
-           <x>10</x>
-           <y>30</y>
-           <width>371</width>
-           <height>17</height>
-          </rect>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">color: #54765D;
-font-size: 12px;</string>
-         </property>
-         <property name="text">
-          <string>View the color distribution and visual condition of the leaf.</string>
-         </property>
-        </widget>
         <widget class="QFrame" name="leafColorDistributionFrame">
          <property name="geometry">
           <rect>
            <x>20</x>
-           <y>159</y>
+           <y>119</y>
            <width>751</width>
-           <height>101</height>
+           <height>181</height>
           </rect>
          </property>
          <property name="styleSheet">
@@ -3852,7 +3818,7 @@ QLabel {
             <x>10</x>
             <y>10</y>
             <width>741</width>
-            <height>91</height>
+            <height>171</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_16">
@@ -3869,7 +3835,7 @@ font-weight: bold;</string>
             </widget>
            </item>
            <item>
-            <widget class="QFrame" name="leafColorDistributionFrame_2">
+            <widget class="QFrame" name="leafColorChartFrame">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
                <horstretch>0</horstretch>
@@ -3896,13 +3862,16 @@ QLabel {
             </widget>
            </item>
            <item>
-            <widget class="QLabel" name="label_3">
+            <widget class="QLabel" name="leafAnalysisSummaryValueLabel">
              <property name="styleSheet">
               <string notr="true">color: #54765D;
 font-size: 12px;</string>
              </property>
              <property name="text">
               <string>No analysis performed yet.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
@@ -3913,9 +3882,9 @@ font-size: 12px;</string>
          <property name="geometry">
           <rect>
            <x>20</x>
-           <y>50</y>
+           <y>30</y>
            <width>751</width>
-           <height>101</height>
+           <height>81</height>
           </rect>
          </property>
          <layout class="QHBoxLayout" name="horizontalLayout_9">
@@ -3953,7 +3922,7 @@ QLabel {
                <x>10</x>
                <y>10</y>
                <width>151</width>
-               <height>81</height>
+               <height>61</height>
               </rect>
              </property>
              <layout class="QVBoxLayout" name="verticalLayout_13">
@@ -4039,7 +4008,7 @@ QLabel {
                <x>20</x>
                <y>10</y>
                <width>141</width>
-               <height>81</height>
+               <height>61</height>
               </rect>
              </property>
              <layout class="QVBoxLayout" name="verticalLayout_14">
@@ -4125,7 +4094,7 @@ QLabel {
                <x>14</x>
                <y>10</y>
                <width>141</width>
-               <height>81</height>
+               <height>61</height>
               </rect>
              </property>
              <layout class="QVBoxLayout" name="verticalLayout_15">
@@ -4318,7 +4287,7 @@ font-weight: bold;</string>
            </widget>
           </item>
           <item row="1" column="0">
-           <widget class="QComboBox" name="comboBox">
+           <widget class="QComboBox" name="reportTopicComboBox">
             <property name="styleSheet">
              <string notr="true">QComboBox {
     background-color: #FFFFFF;
@@ -4394,7 +4363,7 @@ QComboBox QAbstractItemView::item:selected {
            </widget>
           </item>
           <item row="1" column="1">
-           <widget class="QComboBox" name="comboBox_2">
+           <widget class="QComboBox" name="reportGreenhouseComboBox">
             <property name="styleSheet">
              <string notr="true">QComboBox {
     background-color: #FFFFFF;
@@ -4609,7 +4578,7 @@ font-weight: bold;</string>
            </widget>
           </item>
           <item>
-           <widget class="QTableWidget" name="tableWidget_2">
+           <widget class="QTableWidget" name="reportTableWidget">
             <property name="styleSheet">
              <string notr="true">QTableWidget {
     background-color: #FFFFFF;
@@ -4685,7 +4654,7 @@ font-weight: bold;</string>
            </widget>
           </item>
           <item>
-           <widget class="QLabel" name="reportStatusLabel">
+           <widget class="QLabel" name="reportSummaryValueLabel">
             <property name="styleSheet">
              <string notr="true">color: #54765D;
 font-size: 12px;</string>

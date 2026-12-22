@@ -131,6 +131,18 @@ public:
         QString *errorMessage = nullptr
         ) const;
 
+    bool validateSplitReproducibility(
+        const KDDDataset &completeDataset,
+        const KDDSettings &settings,
+        QString *errorMessage = nullptr
+        ) const;
+
+    bool validateDataLeakage(
+        const KDDResult &result,
+        QString *errorMessage = nullptr
+        ) const;
+
+
 private:
 
     static bool isValidNumber(

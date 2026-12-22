@@ -11,13 +11,16 @@
 
 #include <QtCharts/QChartView>
 #include <QStringList>
+#include <QImage>
 
+#include "reportmanager.h"
 #include "measurement.h"
 #include "datagenerator.h"
 #include "etlmanager.h"
 #include "databasemanager.h"
 #include "kddmanager.h"
 #include "modelmanager.h"
+#include "plantanalysismanager.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -280,6 +283,73 @@ private:
     QStringList validatePredictionTrainingRange(
         const Measurement &measurement
         ) const;
+
+    // =================================================
+    // Plant Image Analysis
+    // =================================================
+
+    PlantAnalysisManager plantAnalysisManager;
+
+    PlantAnalysisResult plantAnalysisResult;
+
+    cv::Mat uploadedPlantImage;
+
+    QString uploadedPlantImagePath;
+
+    void setupPlantAnalysis();
+
+    void uploadPlantImage();
+
+    void analyzePlantImage();
+
+    void clearPlantImage();
+
+    void clearPlantAnalysisResults();
+
+    void displayPlantAnalysisResults();
+
+    void updateLeafColorChart();
+
+    void updatePlantImageStatus(
+        const QString &message,
+        bool success = true
+        );
+
+    static QImage convertMatToQImage(
+        const cv::Mat &image
+        );
+
+    // =================================================
+    // Reports and Analytics
+    // =================================================
+
+    ReportManager reportManager;
+
+    ReportResult currentReport;
+
+
+    void setupReports();
+
+    void generateReport();
+    ReportResult generateFeatureImportanceReport();
+
+
+    void exportReport();
+
+    void clearReportResults();
+
+    void populateReportTable();
+
+    void updateReportChart();
+
+    void displayReportResults();
+
+    void updateReportStatus(
+        const QString &message,
+        bool success = true
+        );
 };
+
+
 
 #endif // MAINWINDOW_H

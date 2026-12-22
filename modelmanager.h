@@ -178,6 +178,11 @@ public:
         PredictionResult &result
         ) const;
 
+    bool calculateFeatureImportance(
+        const KDDResult &kddResult,
+        QVector<double> &importanceValues
+        ) const;
+
 private:
 
     cv::Ptr<cv::ml::DTrees> decisionTreeModel;

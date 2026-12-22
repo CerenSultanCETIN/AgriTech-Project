@@ -61,6 +61,38 @@
 #include <QPushButton>
 #include <QCursor>
 
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QPixmap>
+#include <QImage>
+#include <QVBoxLayout>
+#include <QLayoutItem>
+#include <QPainter>
+#include <QTableWidget>
+#include <QHeaderView>
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QVBoxLayout>
+#include <QPainter>
+
+#include <QtCharts/QChart>
+#include <QtCharts/QChartView>
+#include <QtCharts/QBarSeries>
+#include <QtCharts/QBarSet>
+#include <QtCharts/QBarCategoryAxis>
+#include <QtCharts/QValueAxis>
+#include <QtCharts/QLineSeries>
+#include <QtCharts/QLegend>
+
+#include <algorithm>
+
+#include <QtCharts/QChart>
+#include <QtCharts/QChartView>
+#include <QtCharts/QPieSeries>
+#include <QtCharts/QPieSlice>
+
+#include <opencv2/imgproc.hpp>
+
 
 
 
@@ -3022,6 +3054,26 @@ bool MainWindow::prepareKDDDataset()
 
     printDatasetSplitStatistics();
 
+    // Step 3.1: Validate dataset split reproducibility
+    QString reproducibilityError;
+
+    if (!kddManager.validateSplitReproducibility(
+            kddResult.completeDataset,
+            kddSettings,
+            &reproducibilityError))
+    {
+        kddResult.success = false;
+
+        kddResult.errorMessage =
+            "Dataset split reproducibility failed: " +
+            reproducibilityError;
+
+        qWarning().noquote()
+            << kddResult.errorMessage;
+
+        return false;
+    }
+
     // Step 4: Calculate normalization parameters
     // using only the training dataset
     const bool fitSuccessful =
@@ -3214,12 +3266,31 @@ bool MainWindow::prepareKDDDataset()
         return false;
     }
 
+    // Step 10: Validate data leakage
+
+    QString dataLeakageError;
+
+    if (!kddManager.validateDataLeakage(
+            kddResult,
+            &dataLeakageError))
+    {
+        kddResult.success = false;
+
+        kddResult.errorMessage =
+            "Data leakage validation failed: " +
+            dataLeakageError;
+
+        qWarning().noquote()
+            << kddResult.errorMessage;
+
+        return false;
+    }
+
     kddResult.success = true;
     kddResult.errorMessage.clear();
 
     qInfo().noquote()
         << "Dataset structure       : PASS";
-
     qInfo().noquote()
         << "Record consistency      : PASS";
 
@@ -3277,6 +3348,8 @@ bool MainWindow::prepareKDDDataset()
         << "========================================\n";
 
     return true;
+
+
 }
 void MainWindow::printKDDStatistics() const
 {
@@ -4374,6 +4447,9 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    setupPlantAnalysis();
+    setupRiskPrediction();
+    setupReports();
 
     setWindowTitle(
         "AgriTech - Intelligent Plant Health System"
@@ -4391,6 +4467,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     setupModelAnalysis();
     setupRiskPrediction();
+    setupReports();
 
     if (!initializeDatabase())
     {
@@ -5498,4 +5575,1319 @@ QStringList MainWindow::validatePredictionTrainingRange(
     }
 
     return warnings;
+}
+
+// =====================================================
+// PLANT IMAGE ANALYSIS
+// =====================================================
+
+void MainWindow::setupPlantAnalysis()
+{
+    ui->originalImageLabel->setAlignment(
+        Qt::AlignCenter);
+
+    ui->analyzedImageLabel->setAlignment(
+        Qt::AlignCenter);
+
+    ui->originalImageLabel->setScaledContents(false);
+
+    ui->analyzedImageLabel->setScaledContents(false);
+
+    ui->leafAnalysisSummaryValueLabel->setWordWrap(true);
+
+    ui->plantImageStatusLabel->setWordWrap(true);
+
+    connect(
+        ui->uploadImageButton,
+        &QPushButton::clicked,
+        this,
+        &MainWindow::uploadPlantImage
+        );
+
+    connect(
+        ui->analyzeImageButton,
+        &QPushButton::clicked,
+        this,
+        &MainWindow::analyzePlantImage
+        );
+
+    connect(
+        ui->clearImageButton,
+        &QPushButton::clicked,
+        this,
+        &MainWindow::clearPlantImage
+        );
+
+    clearPlantImage();
+
+    qInfo() << "Plant Analysis GUI initialized.";
+}
+
+QImage MainWindow::convertMatToQImage(
+    const cv::Mat &image
+    )
+{
+    if (image.empty())
+    {
+        return QImage();
+    }
+
+    cv::Mat rgbImage;
+
+    if (image.type() == CV_8UC3)
+    {
+        cv::cvtColor(
+            image,
+            rgbImage,
+            cv::COLOR_BGR2RGB
+            );
+
+        return QImage(
+                   rgbImage.data,
+                   rgbImage.cols,
+                   rgbImage.rows,
+                   static_cast<int>(rgbImage.step),
+                   QImage::Format_RGB888
+                   ).copy();
+    }
+
+    if (image.type() == CV_8UC1)
+    {
+        return QImage(
+                   image.data,
+                   image.cols,
+                   image.rows,
+                   static_cast<int>(image.step),
+                   QImage::Format_Grayscale8
+                   ).copy();
+    }
+
+    return QImage();
+}
+
+void MainWindow::uploadPlantImage()
+{
+    const QString filePath =
+        QFileDialog::getOpenFileName(
+            this,
+            "Select Plant Image",
+            QString(),
+            "Image Files (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)"
+            );
+
+    if (filePath.isEmpty())
+    {
+        return;
+    }
+
+    QString errorMessage;
+
+    cv::Mat newImage;
+
+    if (!plantAnalysisManager.loadImage(
+            filePath,
+            newImage,
+            &errorMessage))
+    {
+        updatePlantImageStatus(
+            errorMessage,
+            false
+            );
+
+        return;
+    }
+
+    const QImage image =
+        convertMatToQImage(newImage);
+
+    if (image.isNull())
+    {
+        updatePlantImageStatus(
+            "Unable to display the selected image.",
+            false
+            );
+
+        return;
+    }
+
+    uploadedPlantImage = newImage;
+
+    uploadedPlantImagePath = filePath;
+
+    clearPlantAnalysisResults();
+
+    ui->originalImageLabel->setPixmap(
+        QPixmap::fromImage(image).scaled(
+            ui->originalImageLabel->contentsRect().size(),
+            Qt::KeepAspectRatio,
+            Qt::SmoothTransformation
+            )
+        );
+
+    ui->analyzeImageButton->setEnabled(true);
+
+    ui->clearImageButton->setEnabled(true);
+
+    updatePlantImageStatus(
+        QString("Image loaded: %1 (%2 x %3)")
+            .arg(QFileInfo(filePath).fileName())
+            .arg(uploadedPlantImage.cols)
+            .arg(uploadedPlantImage.rows)
+        );
+
+    qInfo().noquote()
+        << "Plant image loaded:"
+        << uploadedPlantImagePath;
+}
+
+void MainWindow::analyzePlantImage()
+{
+    if (uploadedPlantImage.empty())
+    {
+        updatePlantImageStatus(
+            "Please upload a plant image first.",
+            false
+            );
+
+        return;
+    }
+
+    clearPlantAnalysisResults();
+
+    ui->analyzeImageButton->setEnabled(false);
+
+    ui->uploadImageButton->setEnabled(false);
+
+    ui->clearImageButton->setEnabled(false);
+
+    updatePlantImageStatus(
+        "Analyzing plant image..."
+        );
+
+    QApplication::setOverrideCursor(
+        Qt::WaitCursor
+        );
+
+    const bool successful =
+        plantAnalysisManager.analyzeImage(
+            uploadedPlantImage,
+            plantAnalysisResult
+            );
+
+    QApplication::restoreOverrideCursor();
+
+    ui->analyzeImageButton->setEnabled(true);
+
+    ui->uploadImageButton->setEnabled(true);
+
+    ui->clearImageButton->setEnabled(true);
+
+    if (!successful)
+    {
+        updatePlantImageStatus(
+            plantAnalysisResult.errorMessage,
+            false
+            );
+
+        return;
+    }
+
+    displayPlantAnalysisResults();
+
+    updatePlantImageStatus(
+        "Plant image analysis completed successfully."
+        );
+}
+
+void MainWindow::displayPlantAnalysisResults()
+{
+    if (!plantAnalysisResult.success)
+    {
+        return;
+    }
+
+    const QImage analyzedImage =
+        convertMatToQImage(
+            plantAnalysisResult.analyzedImage
+            );
+
+    if (!analyzedImage.isNull())
+    {
+        ui->analyzedImageLabel->setPixmap(
+            QPixmap::fromImage(analyzedImage).scaled(
+                ui->analyzedImageLabel->contentsRect().size(),
+                Qt::KeepAspectRatio,
+                Qt::SmoothTransformation
+                )
+            );
+    }
+
+    ui->greenAreaValueLabel->setText(
+        QString("%1%")
+            .arg(
+                plantAnalysisResult.greenPercentage,
+                0,
+                'f',
+                2
+                )
+        );
+
+    ui->yellowAreaValueLabel->setText(
+        QString("%1%")
+            .arg(
+                plantAnalysisResult.yellowPercentage,
+                0,
+                'f',
+                2
+                )
+        );
+
+    ui->brownAreaValueLabel->setText(
+        QString("%1%")
+            .arg(
+                plantAnalysisResult.brownPercentage,
+                0,
+                'f',
+                2
+                )
+        );
+
+    ui->greenAreaValueLabel->setStyleSheet(
+        "color: #246344;"
+        "font-size: 24px;"
+        "font-weight: bold;"
+        "background: transparent;"
+        );
+
+    ui->yellowAreaValueLabel->setStyleSheet(
+        "color: #B59B24;"
+        "font-size: 24px;"
+        "font-weight: bold;"
+        "background: transparent;"
+        );
+
+    ui->brownAreaValueLabel->setStyleSheet(
+        "color: #895333;"
+        "font-size: 24px;"
+        "font-weight: bold;"
+        "background: transparent;"
+        );
+
+    ui->leafAnalysisSummaryValueLabel->setText(
+        plantAnalysisResult.summary
+        );
+
+    updateLeafColorChart();
+}
+
+void MainWindow::updateLeafColorChart()
+{
+    QLayout *chartLayout =
+        ui->leafColorChartFrame->layout();
+
+    if (chartLayout == nullptr)
+    {
+        QVBoxLayout *newLayout =
+            new QVBoxLayout(
+                ui->leafColorChartFrame
+                );
+
+        newLayout->setContentsMargins(
+            0, 0, 0, 0
+            );
+
+        newLayout->setSpacing(0);
+
+        chartLayout = newLayout;
+    }
+
+    // Remove previous chart.
+
+    while (chartLayout->count() > 0)
+    {
+        QLayoutItem *item =
+            chartLayout->takeAt(0);
+
+        if (item->widget())
+        {
+            delete item->widget();
+        }
+
+        delete item;
+    }
+
+    QtCharts::QChart *chart =
+        new QtCharts::QChart();
+
+    chart->setBackgroundVisible(false);
+
+    chart->setMargins(
+        QMargins(0, 0, 0, 0)
+        );
+
+    chart->setAnimationOptions(
+        QtCharts::QChart::NoAnimation
+        );
+
+    chart->setTitle(
+        "Leaf Color Distribution"
+        );
+
+    chart->setTitleBrush(
+        QBrush(QColor("#173E2B"))
+        );
+
+    if (plantAnalysisResult.success)
+    {
+        QtCharts::QPieSeries *series =
+            new QtCharts::QPieSeries();
+
+        series->setHoleSize(0.45);
+
+        series->setPieSize(0.85);
+
+        auto addSlice =
+            [series](
+                const QString &name,
+                double percentage,
+                const QColor &color)
+        {
+            if (percentage <= 0.0)
+            {
+                return;
+            }
+
+            QtCharts::QPieSlice *slice =
+                series->append(
+                    QString("%1: %2%")
+                        .arg(name)
+                        .arg(percentage, 0, 'f', 2),
+                    percentage
+                    );
+
+            slice->setBrush(
+                QBrush(color)
+                );
+
+            slice->setBorderColor(
+                QColor("#FFFFFF")
+                );
+
+            slice->setBorderWidth(1);
+
+            slice->setLabelVisible(false);
+        };
+
+        addSlice(
+            "Green",
+            plantAnalysisResult.greenPercentage,
+            QColor("#43845C")
+            );
+
+        addSlice(
+            "Yellow",
+            plantAnalysisResult.yellowPercentage,
+            QColor("#D9C443")
+            );
+
+        addSlice(
+            "Brown",
+            plantAnalysisResult.brownPercentage,
+            QColor("#895333")
+            );
+
+        chart->addSeries(series);
+
+        chart->legend()->setVisible(true);
+
+        chart->legend()->setAlignment(
+            Qt::AlignRight
+            );
+
+        chart->legend()->setLabelColor(
+            QColor("#173E2B")
+            );
+    }
+    else
+    {
+        QtCharts::QPieSeries *series =
+            new QtCharts::QPieSeries();
+
+        series->setHoleSize(0.45);
+
+        series->setPieSize(0.85);
+
+        QtCharts::QPieSlice *slice =
+            series->append("No Data", 100);
+
+        slice->setBrush(
+            QBrush(QColor("#E3EDE3"))
+            );
+
+        slice->setBorderColor(
+            QColor("#FFFFFF")
+            );
+
+        chart->addSeries(series);
+
+        chart->legend()->setVisible(false);
+
+        chart->setTitle(
+            "No Analysis Data"
+            );
+    }
+
+    QtCharts::QChartView *chartView =
+        new QtCharts::QChartView(chart);
+
+    chartView->setRenderHint(
+        QPainter::Antialiasing
+        );
+
+    chartView->setStyleSheet(
+        "background: transparent;"
+        "border: none;"
+        );
+
+    chartView->setSizePolicy(
+        QSizePolicy::Expanding,
+        QSizePolicy::Expanding
+        );
+
+    chartLayout->addWidget(chartView);
+}
+
+
+void MainWindow::clearPlantAnalysisResults()
+{
+    plantAnalysisResult =
+        PlantAnalysisResult();
+
+    ui->analyzedImageLabel->clear();
+
+    ui->analyzedImageLabel->setText(
+        "Analyzed Image"
+        );
+
+    ui->greenAreaValueLabel->setText("--");
+
+    ui->yellowAreaValueLabel->setText("--");
+
+    ui->brownAreaValueLabel->setText("--");
+
+    ui->leafAnalysisSummaryValueLabel->setText(
+        "No plant image analysis performed yet."
+        );
+
+    updateLeafColorChart();
+}
+
+void MainWindow::clearPlantImage()
+{
+    uploadedPlantImage.release();
+
+    uploadedPlantImagePath.clear();
+
+    ui->originalImageLabel->clear();
+
+    ui->originalImageLabel->setText(
+        "Original Image"
+        );
+
+    clearPlantAnalysisResults();
+
+    ui->analyzeImageButton->setEnabled(false);
+
+    ui->clearImageButton->setEnabled(false);
+
+    ui->uploadImageButton->setEnabled(true);
+
+    updatePlantImageStatus(
+        "Waiting for plant image."
+        );
+}
+
+
+void MainWindow::updatePlantImageStatus(
+    const QString &message,
+    bool success
+    )
+{
+    ui->plantImageStatusLabel->setText(
+        "Status: " + message
+        );
+
+    if (success)
+    {
+        ui->plantImageStatusLabel->setStyleSheet(
+            "color: #246344;"
+            "font-size: 12px;"
+            "font-weight: bold;"
+            "background: transparent;"
+            );
+    }
+    else
+    {
+        ui->plantImageStatusLabel->setStyleSheet(
+            "color: #B83232;"
+            "font-size: 12px;"
+            "font-weight: bold;"
+            "background: transparent;"
+            );
+    }
+}
+// =====================================================
+// REPORTS AND ANALYTICS
+// =====================================================
+
+void MainWindow::setupReports()
+{
+    ui->reportTopicComboBox->clear();
+
+    ui->reportTopicComboBox->addItems(
+        ReportManager::reportTopics()
+        );
+
+    ui->reportGreenhouseComboBox->clear();
+
+    ui->reportGreenhouseComboBox->addItems(
+        QStringList{
+            "All Greenhouses",
+            "Greenhouse 1",
+            "Greenhouse 2",
+            "Greenhouse 3"
+        }
+        );
+
+    ui->reportSummaryValueLabel->setWordWrap(true);
+
+    ui->reportTableWidget->setEditTriggers(
+        QAbstractItemView::NoEditTriggers
+        );
+
+    ui->reportTableWidget->setSelectionBehavior(
+        QAbstractItemView::SelectRows
+        );
+
+    ui->reportTableWidget->setAlternatingRowColors(
+        true
+        );
+
+    ui->reportTableWidget->verticalHeader()
+        ->setVisible(false);
+
+    ui->reportTableWidget->horizontalHeader()
+        ->setSectionResizeMode(QHeaderView::Stretch);
+
+    connect(
+        ui->generateReportButton,
+        &QPushButton::clicked,
+        this,
+        &MainWindow::generateReport
+        );
+
+    connect(
+        ui->exportReportButton,
+        &QPushButton::clicked,
+        this,
+        &MainWindow::exportReport
+        );
+
+    connect(
+        ui->reportTopicComboBox,
+        &QComboBox::currentTextChanged,
+        this,
+        [this](const QString &topic)
+        {
+            clearReportResults();
+
+            const bool modelReport =
+                topic == "Feature Importance" ||
+                topic == "Prediction Performance" ||
+                topic == "Model Comparison";
+
+            ui->reportGreenhouseComboBox->setEnabled(
+                !modelReport
+                );
+        }
+        );
+
+    connect(
+        ui->reportGreenhouseComboBox,
+        &QComboBox::currentTextChanged,
+        this,
+        [this](const QString &)
+        {
+            clearReportResults();
+        }
+        );
+
+    clearReportResults();
+}
+
+// =====================================================
+// Generate Report
+// =====================================================
+
+void MainWindow::generateReport()
+{
+    clearReportResults();
+
+    const QString topic =
+        ui->reportTopicComboBox->currentText();
+
+    const QString greenhouse =
+        ui->reportGreenhouseComboBox->currentText();
+
+    ui->generateReportButton->setEnabled(false);
+
+    updateReportStatus("Generating report...");
+
+    QApplication::setOverrideCursor(
+        Qt::WaitCursor
+        );
+
+    if (topic == "Feature Importance")
+    {
+        currentReport =
+            generateFeatureImportanceReport();
+    }
+    else
+    {
+        currentReport =
+            reportManager.generateReport(
+                topic,
+                greenhouse,
+                warehouseMeasurements,
+                modelAnalysisResult
+                );
+    }
+
+    QApplication::restoreOverrideCursor();
+
+    ui->generateReportButton->setEnabled(true);
+
+    if (!currentReport.success)
+    {
+        updateReportStatus(
+            currentReport.errorMessage,
+            false
+            );
+
+        return;
+    }
+
+    displayReportResults();
+
+    ui->exportReportButton->setEnabled(true);
+}
+
+// =====================================================
+// Display Report Results
+// =====================================================
+
+void MainWindow::displayReportResults()
+{
+    if (!currentReport.success)
+    {
+        return;
+    }
+
+    ui->reportChartTitleLabel->setText(
+        currentReport.title
+        );
+
+    populateReportTable();
+
+    updateReportChart();
+
+    updateReportStatus(
+        currentReport.summary
+        );
+}
+
+// =====================================================
+// Populate Report Table
+// =====================================================
+
+void MainWindow::populateReportTable()
+{
+    QTableWidget *table =
+        ui->reportTableWidget;
+
+    table->setSortingEnabled(false);
+
+    table->clear();
+
+    table->setColumnCount(
+        currentReport.headers.size()
+        );
+
+    table->setHorizontalHeaderLabels(
+        currentReport.headers
+        );
+
+    table->setRowCount(
+        currentReport.rows.size()
+        );
+
+    for (int row = 0;
+         row < currentReport.rows.size();
+         ++row)
+    {
+        const QStringList &values =
+            currentReport.rows[row];
+
+        for (int column = 0;
+             column < values.size() &&
+             column < table->columnCount();
+             ++column)
+        {
+            QTableWidgetItem *item =
+                new QTableWidgetItem(
+                    values[column]
+                    );
+
+            item->setTextAlignment(
+                Qt::AlignCenter
+                );
+
+            table->setItem(
+                row,
+                column,
+                item
+                );
+        }
+    }
+
+    table->horizontalHeader()
+        ->setSectionResizeMode(
+            QHeaderView::Stretch
+            );
+}
+
+// =====================================================
+// Update Report Chart
+// =====================================================
+
+void MainWindow::updateReportChart()
+{
+    QLayout *layout =
+        ui->reportChartFrame->layout();
+
+    if (layout == nullptr)
+    {
+        QVBoxLayout *newLayout =
+            new QVBoxLayout(
+                ui->reportChartFrame
+                );
+
+        newLayout->setContentsMargins(
+            0, 0, 0, 0
+            );
+
+        newLayout->setSpacing(0);
+
+        layout = newLayout;
+    }
+
+    // Remove previous chart.
+
+    while (layout->count() > 0)
+    {
+        QLayoutItem *item =
+            layout->takeAt(0);
+
+        delete item->widget();
+
+        delete item;
+    }
+
+    QtCharts::QChart *chart =
+        new QtCharts::QChart();
+
+    chart->setBackgroundVisible(false);
+
+    chart->setMargins(
+        QMargins(0, 0, 0, 0)
+        );
+
+    chart->setAnimationOptions(
+        QtCharts::QChart::NoAnimation
+        );
+
+    chart->legend()->setVisible(false);
+
+    if (currentReport.success &&
+        !currentReport.categories.isEmpty() &&
+        !currentReport.seriesValues.isEmpty())
+    {
+        const QVector<QColor> colors = {
+            QColor("#246344"),
+            QColor("#75A87B"),
+            QColor("#B5A35C"),
+            QColor("#B83232")
+        };
+
+        double maximumValue = 0.0;
+        double minimumValue = 0.0;
+
+        for (const QVector<double> &values :
+             currentReport.seriesValues)
+        {
+            for (double value : values)
+            {
+                maximumValue =
+                    std::max(maximumValue, value);
+
+                minimumValue =
+                    std::min(minimumValue, value);
+            }
+        }
+
+        const bool lineChart =
+            currentReport.title ==
+            "Soil Moisture After Irrigation";
+
+        // =============================================
+        // Line Chart
+        // =============================================
+
+        if (lineChart)
+        {
+            QtCharts::QLineSeries *series =
+                new QtCharts::QLineSeries();
+
+            series->setName(
+                "Average Soil Moisture"
+                );
+
+            QPen pen(QColor("#246344"));
+
+            pen.setWidth(3);
+
+            series->setPen(pen);
+
+            series->setPointsVisible(true);
+
+            const QVector<double> &values =
+                currentReport.seriesValues[0];
+
+            for (int i = 0;
+                 i < values.size() &&
+                 i < currentReport.categories.size();
+                 ++i)
+            {
+                series->append(
+                    currentReport.categories[i]
+                        .toDouble(),
+                    values[i]
+                    );
+            }
+
+            chart->addSeries(series);
+
+            QtCharts::QValueAxis *axisX =
+                new QtCharts::QValueAxis();
+
+            axisX->setTitleText(
+                "Minutes After Irrigation"
+                );
+
+            axisX->setRange(0, 120);
+
+            axisX->setTickCount(5);
+
+            axisX->setLabelFormat("%.0f");
+
+            QtCharts::QValueAxis *axisY =
+                new QtCharts::QValueAxis();
+
+            axisY->setTitleText(
+                currentReport.yAxisTitle
+                );
+
+            axisY->setRange(0, 100);
+
+            axisY->setTickCount(5);
+
+            axisY->setLabelFormat("%.0f");
+
+            chart->addAxis(
+                axisX,
+                Qt::AlignBottom
+                );
+
+            chart->addAxis(
+                axisY,
+                Qt::AlignLeft
+                );
+
+            series->attachAxis(axisX);
+
+            series->attachAxis(axisY);
+        }
+
+        // =============================================
+        // Bar Chart
+        // =============================================
+
+        else
+        {
+            QtCharts::QBarSeries *series =
+                new QtCharts::QBarSeries();
+
+            for (int i = 0;
+                 i < currentReport.seriesValues.size();
+                 ++i)
+            {
+                QtCharts::QBarSet *barSet =
+                    new QtCharts::QBarSet(
+                        currentReport.seriesNames.value(i)
+                        );
+
+                barSet->setColor(
+                    colors[i % colors.size()]
+                    );
+
+                for (double value :
+                     currentReport.seriesValues[i])
+                {
+                    *barSet << value;
+                }
+
+                series->append(barSet);
+            }
+
+            series->setBarWidth(0.8);
+
+            chart->addSeries(series);
+
+            QtCharts::QBarCategoryAxis *axisX =
+                new QtCharts::QBarCategoryAxis();
+
+            axisX->append(
+                currentReport.categories
+                );
+
+            if (currentReport.categories.size() > 5)
+            {
+                axisX->setLabelsAngle(-45);
+            }
+
+            QtCharts::QValueAxis *axisY =
+                new QtCharts::QValueAxis();
+
+            axisY->setTitleText(
+                currentReport.yAxisTitle
+                );
+
+            axisY->setLabelFormat("%.0f");
+
+            axisY->setTickCount(5);
+
+            if (currentReport.yAxisTitle.contains("%"))
+            {
+                axisY->setRange(0, 100);
+            }
+            else
+            {
+                axisY->setRange(
+                    minimumValue * 1.15,
+                    std::max(
+                        1.0,
+                        maximumValue * 1.15
+                        )
+                    );
+            }
+
+            chart->addAxis(
+                axisX,
+                Qt::AlignBottom
+                );
+
+            chart->addAxis(
+                axisY,
+                Qt::AlignLeft
+                );
+
+            series->attachAxis(axisX);
+
+            series->attachAxis(axisY);
+
+            chart->legend()->setVisible(
+                currentReport.seriesNames.size() > 1
+                );
+
+            chart->legend()->setAlignment(
+                Qt::AlignBottom
+                );
+        }
+    }
+    else
+    {
+        chart->setTitle(
+            "No Report Data"
+            );
+    }
+
+    QtCharts::QChartView *chartView =
+        new QtCharts::QChartView(chart);
+
+    chartView->setRenderHint(
+        QPainter::Antialiasing
+        );
+
+    chartView->setStyleSheet(
+        "background: transparent;"
+        "border: none;"
+        );
+
+    chartView->setSizePolicy(
+        QSizePolicy::Expanding,
+        QSizePolicy::Expanding
+        );
+
+    layout->addWidget(chartView);
+}
+
+// =====================================================
+// Export Report
+// =====================================================
+
+void MainWindow::exportReport()
+{
+    if (!currentReport.success)
+    {
+        updateReportStatus(
+            "Generate a report first.",
+            false
+            );
+
+        return;
+    }
+
+    QString defaultName =
+        currentReport.title.toLower();
+
+    defaultName.replace(" ", "_");
+
+    defaultName += ".csv";
+
+    QString filePath =
+        QFileDialog::getSaveFileName(
+            this,
+            "Export Report",
+            defaultName,
+            "CSV Files (*.csv)"
+            );
+
+    if (filePath.isEmpty())
+    {
+        return;
+    }
+
+    if (!filePath.endsWith(
+            ".csv",
+            Qt::CaseInsensitive))
+    {
+        filePath += ".csv";
+    }
+
+    QString errorMessage;
+
+    if (!reportManager.exportCsv(
+            currentReport,
+            filePath,
+            &errorMessage))
+    {
+        updateReportStatus(
+            errorMessage,
+            false
+            );
+
+        return;
+    }
+
+    QMessageBox::information(
+        this,
+        "Report Export",
+        "Report exported successfully."
+        );
+}
+
+// =====================================================
+// Clear Report Results
+// =====================================================
+
+void MainWindow::clearReportResults()
+{
+    currentReport = ReportResult();
+
+    ui->reportTableWidget->clear();
+
+    ui->reportTableWidget->setRowCount(0);
+
+    ui->reportTableWidget->setColumnCount(0);
+
+    ui->reportChartTitleLabel->setText(
+        "Report Visualization"
+        );
+
+    ui->exportReportButton->setEnabled(false);
+
+    updateReportChart();
+
+    updateReportStatus(
+        "Select a report topic and generate a report."
+        );
+}
+
+// =====================================================
+// Report Status
+// =====================================================
+
+void MainWindow::updateReportStatus(
+    const QString &message,
+    bool success)
+{
+    ui->reportSummaryValueLabel->setText(
+        message
+        );
+
+    ui->reportSummaryValueLabel->setToolTip(
+        message
+        );
+
+    if (success)
+    {
+        ui->reportSummaryValueLabel->setStyleSheet(
+            "color: #246344;"
+            "font-size: 12px;"
+            "background: transparent;"
+            );
+    }
+    else
+    {
+        ui->reportSummaryValueLabel->setStyleSheet(
+            "color: #B83232;"
+            "font-size: 12px;"
+            "font-weight: bold;"
+            "background: transparent;"
+            );
+    }
+}
+ReportResult MainWindow::generateFeatureImportanceReport()
+{
+    ReportResult result;
+
+    result.title = "Feature Importance";
+
+    QVector<double> importanceValues;
+
+    if (!modelManager.calculateFeatureImportance(
+            kddResult,
+            importanceValues))
+    {
+        result.errorMessage =
+            "Run Model Analysis first.";
+
+        return result;
+    }
+
+    const QStringList featureNames =
+        kddResult.testingDataset.featureNames;
+
+    if (featureNames.size() !=
+        importanceValues.size())
+    {
+        result.errorMessage =
+            "Feature count mismatch.";
+
+        return result;
+    }
+
+    QVector<QPair<QString, double>> features;
+
+    for (int i = 0;
+         i < featureNames.size();
+         ++i)
+    {
+        features.append(
+            qMakePair(
+                featureNames[i],
+                importanceValues[i]
+                )
+            );
+    }
+
+    std::sort(
+        features.begin(),
+        features.end(),
+        [](const QPair<QString, double> &a,
+           const QPair<QString, double> &b)
+        {
+            return a.second > b.second;
+        }
+        );
+
+    result.headers = QStringList{
+        "Rank",
+        "Feature",
+        "F1-Score Decrease (pp)"
+    };
+
+    result.seriesNames = QStringList{
+        "Feature Importance"
+    };
+
+    result.seriesValues.resize(1);
+
+    result.yAxisTitle =
+        "F1-Score Decrease (pp)";
+
+    for (int i = 0;
+         i < features.size();
+         ++i)
+    {
+        result.categories.append(
+            features[i].first
+            );
+
+        result.seriesValues[0].append(
+            features[i].second
+            );
+
+        result.rows.append(QStringList{
+            QString::number(i + 1),
+            features[i].first,
+            QString::number(
+                features[i].second,
+                'f',
+                2
+                )
+        });
+    }
+
+    if (features.isEmpty())
+    {
+        result.errorMessage =
+            "No feature importance data.";
+
+        return result;
+    }
+
+    result.summary = QString(
+                         "Permutation feature importance calculated "
+                         "using the Decision Tree model. "
+                         "Highest observed importance: %1 "
+                         "(%2 percentage points). "
+                         "Based on the current evaluation dataset."
+                         )
+                         .arg(features.first().first)
+                         .arg(features.first().second, 0, 'f', 2);
+
+    result.success = true;
+
+    return result;
 }

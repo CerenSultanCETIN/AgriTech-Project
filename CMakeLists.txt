@@ -49,6 +49,12 @@ set(PROJECT_SOURCES
     modelmanager.h
     modelmanager.cpp
 
+    plantanalysismanager.h
+    plantanalysismanager.cpp
+
+    reportmanager.h
+    reportmanager.cpp
+
     resources.qrc
 )
 

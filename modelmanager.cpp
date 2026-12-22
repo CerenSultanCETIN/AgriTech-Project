@@ -4,6 +4,10 @@
 #include <QElapsedTimer>
 #include <QStringList>
 #include <QDebug>
+#include <algorithm>
+#include <random>
+#include <vector>
+#include <numeric>
 
 ModelManager::ModelManager()
 {
@@ -1562,3 +1566,145 @@ bool ModelManager::predictRisk(
     }
 }
 
+
+bool ModelManager::calculateFeatureImportance(
+    const KDDResult &kddResult,
+    QVector<double> &importanceValues
+    ) const
+{
+    importanceValues.clear();
+
+    if (!kddResult.success ||
+        !isModelTrained(ModelType::DecisionTree))
+    {
+        return false;
+    }
+
+    const cv::Mat &features =
+        kddResult.testingDataset.features;
+
+    const cv::Mat &labels =
+        kddResult.testingDataset.labels;
+
+    if (features.empty() ||
+        labels.empty() ||
+        features.rows != labels.rows)
+    {
+        return false;
+    }
+
+    try
+    {
+        cv::Mat baselinePredictions;
+
+        decisionTreeModel->predict(
+            features,
+            baselinePredictions
+            );
+
+        baselinePredictions.convertTo(
+            baselinePredictions,
+            CV_32S
+            );
+
+        ModelMetrics baselineMetrics;
+
+        if (!calculateMetrics(
+                labels,
+                baselinePredictions,
+                baselineMetrics))
+        {
+            return false;
+        }
+
+        const int repeatCount = 5;
+
+        std::mt19937 randomEngine(42);
+
+        QVector<double> calculatedValues;
+
+        for (int column = 0;
+             column < features.cols;
+             ++column)
+        {
+            double totalImportance = 0.0;
+
+            for (int repeat = 0;
+                 repeat < repeatCount;
+                 ++repeat)
+            {
+                cv::Mat shuffledFeatures =
+                    features.clone();
+
+                std::vector<int> indices(
+                    features.rows
+                    );
+
+                std::iota(
+                    indices.begin(),
+                    indices.end(),
+                    0
+                    );
+
+                std::shuffle(
+                    indices.begin(),
+                    indices.end(),
+                    randomEngine
+                    );
+
+                for (int row = 0;
+                     row < features.rows;
+                     ++row)
+                {
+                    shuffledFeatures.at<float>(
+                        row,
+                        column
+                        ) = features.at<float>(
+                            indices[row],
+                            column
+                            );
+                }
+
+                cv::Mat predictions;
+
+                decisionTreeModel->predict(
+                    shuffledFeatures,
+                    predictions
+                    );
+
+                predictions.convertTo(
+                    predictions,
+                    CV_32S
+                    );
+
+                ModelMetrics shuffledMetrics;
+
+                if (!calculateMetrics(
+                        labels,
+                        predictions,
+                        shuffledMetrics))
+                {
+                    return false;
+                }
+
+                totalImportance +=
+                    baselineMetrics.f1Score -
+                    shuffledMetrics.f1Score;
+            }
+
+            const double importance =
+                (totalImportance / repeatCount)
+                * 100.0;
+
+            calculatedValues.append(importance);
+        }
+
+        importanceValues = calculatedValues;
+
+        return true;
+    }
+    catch (const cv::Exception &)
+    {
+        return false;
+    }
+}

@@ -14,6 +14,7 @@
 #include <QByteArray>
 #include <QDataStream>
 #include <QIODevice>
+#include <QDebug>
 
 
 
@@ -1831,6 +1832,61 @@ bool KDDManager::validateKDDResult(
         const QByteArray recordKey =
             createRecordKey(complete, row);
 
+        // Validate binary features
+        for (int col = 0; col < featureCount(); ++col)
+        {
+            if (!requiresNormalization(col))
+            {
+                const float value =
+                    complete.features.at<float>(row, col);
+
+                if (value != 0.0f && value != 1.0f)
+                {
+                    return fail(
+                        QString(
+                            "Invalid binary feature at row %1, column %2."
+                            ).arg(row).arg(col)
+                        );
+                }
+            }
+        }
+
+        // Validate season one-hot encoding
+        float seasonSum = 0.0f;
+
+        for (int col = 9; col <= 12; ++col)
+        {
+            seasonSum +=
+                complete.features.at<float>(row, col);
+        }
+
+        if (seasonSum != 1.0f)
+        {
+            return fail(
+                QString(
+                    "Invalid season one-hot encoding at row %1."
+                    ).arg(row)
+                );
+        }
+
+        // Validate plant type one-hot encoding
+        float plantTypeSum = 0.0f;
+
+        for (int col = 13; col <= 15; ++col)
+        {
+            plantTypeSum +=
+                complete.features.at<float>(row, col);
+        }
+
+        if (plantTypeSum != 1.0f)
+        {
+            return fail(
+                QString(
+                    "Invalid plant type one-hot encoding at row %1."
+                    ).arg(row)
+                );
+        }
+
         if (trainingGroups.contains(simulationId))
         {
             expectedTrainingRecords[recordKey]++;
@@ -1934,6 +1990,247 @@ bool KDDManager::validateKDDResult(
         return false;
     }
 
+    // Validate plant type distribution
+    const QStringList plantNames =
+        {
+            "Tomato",
+            "Cucumber",
+            "Pepper"
+        };
+
+    auto countPlantRecords =
+        [](const KDDDataset &dataset,
+           int featureIndex) -> int
+    {
+        int count = 0;
+
+        for (int row = 0;
+             row < dataset.features.rows;
+             ++row)
+        {
+            if (dataset.features.at<float>(
+                    row, featureIndex) == 1.0f)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    };
+
+    for (int plantIndex = 0;
+         plantIndex < plantNames.size();
+         ++plantIndex)
+    {
+        const int featureIndex = 13 + plantIndex;
+
+        const QString plantName =
+            plantNames.at(plantIndex);
+
+        const int completeCount =
+            countPlantRecords(
+                complete,
+                featureIndex
+                );
+
+        const int trainingCount =
+            countPlantRecords(
+                training,
+                featureIndex
+                );
+
+        const int testingCount =
+            countPlantRecords(
+                testing,
+                featureIndex
+                );
+
+        // Validate record count consistency
+        if (completeCount !=
+            trainingCount + testingCount)
+        {
+            return fail(
+                QString(
+                    "%1 plant record count mismatch."
+                    ).arg(plantName)
+                );
+        }
+
+        // Skip plant types that are not available
+        if (completeCount == 0)
+        {
+            continue;
+        }
+
+        // Validate training coverage
+        if (trainingCount == 0)
+        {
+            return fail(
+                QString(
+                    "%1 is missing from the training dataset."
+                    ).arg(plantName)
+                );
+        }
+
+        // Validate testing coverage
+        if (testingCount == 0)
+        {
+            return fail(
+                QString(
+                    "%1 is missing from the testing dataset."
+                    ).arg(plantName)
+                );
+        }
+    }
+
+    // Report class distribution and imbalance
+    auto reportClassDistribution =
+        [](const QString &datasetName,
+           int healthyCount,
+           int atRiskCount)
+    {
+        const int totalCount =
+            healthyCount + atRiskCount;
+
+        if (totalCount == 0)
+        {
+            return;
+        }
+
+        const double healthyRatio =
+            static_cast<double>(healthyCount) /
+            totalCount * 100.0;
+
+        const double atRiskRatio =
+            static_cast<double>(atRiskCount) /
+            totalCount * 100.0;
+
+        const int majorityCount =
+            qMax(healthyCount, atRiskCount);
+
+        const int minorityCount =
+            qMin(healthyCount, atRiskCount);
+
+        QString majorityClass;
+        QString minorityClass;
+
+        if (healthyCount > atRiskCount)
+        {
+            majorityClass = "Healthy";
+            minorityClass = "At Risk";
+        }
+        else if (atRiskCount > healthyCount)
+        {
+            majorityClass = "At Risk";
+            minorityClass = "Healthy";
+        }
+        else
+        {
+            majorityClass = "Equal";
+            minorityClass = "Equal";
+        }
+
+        if (minorityCount == 0)
+        {
+            qWarning().noquote()
+                << datasetName
+                << "contains only one class.";
+
+            return;
+        }
+
+        const double imbalanceRatio =
+            static_cast<double>(majorityCount) /
+            minorityCount;
+
+        QString balanceStatus;
+
+        if (imbalanceRatio <= 1.5)
+        {
+            balanceStatus = "Balanced";
+        }
+        else if (imbalanceRatio <= 3.0)
+        {
+            balanceStatus = "Moderately Imbalanced";
+        }
+        else
+        {
+            balanceStatus = "Highly Imbalanced";
+        }
+
+        qInfo().noquote()
+            << "\nDataset:" << datasetName;
+
+        qInfo().noquote()
+            << "----------------------------------------";
+
+        qInfo().noquote()
+            << "Total records    :" << totalCount;
+
+        qInfo().noquote()
+            << "Healthy records  :"
+            << healthyCount
+            << QString("(%1%)")
+                   .arg(healthyRatio, 0, 'f', 2);
+
+        qInfo().noquote()
+            << "At Risk records  :"
+            << atRiskCount
+            << QString("(%1%)")
+                   .arg(atRiskRatio, 0, 'f', 2);
+
+        qInfo().noquote()
+            << "Majority class   :" << majorityClass;
+
+        qInfo().noquote()
+            << "Minority class   :" << minorityClass;
+
+        qInfo().noquote()
+            << "Imbalance ratio  :"
+            << QString::number(
+                   imbalanceRatio, 'f', 2
+                   );
+
+        qInfo().noquote()
+            << "Balance status   :" << balanceStatus;
+
+        if (imbalanceRatio > 3.0)
+        {
+            qWarning().noquote()
+                << "Warning: Significant class imbalance.";
+        }
+    };
+
+    qInfo().noquote()
+        << "\n========================================";
+
+    qInfo().noquote()
+        << "     AGRITECH CLASS DISTRIBUTION";
+
+    qInfo().noquote()
+        << "========================================";
+
+    reportClassDistribution(
+        "Complete Dataset",
+        completeHealthy,
+        completeAtRisk
+        );
+
+    reportClassDistribution(
+        "Training Dataset",
+        trainingHealthy,
+        trainingAtRisk
+        );
+
+    reportClassDistribution(
+        "Testing Dataset",
+        testingHealthy,
+        testingAtRisk
+        );
+
+    qInfo().noquote()
+        << "========================================";
+
     // Step 8: Validate normalization
     QString normalizationError;
 
@@ -1946,6 +2243,531 @@ bool KDDManager::validateKDDResult(
             normalizationError
             );
     }
+
+    return true;
+}
+
+bool KDDManager::validateSplitReproducibility(
+    const KDDDataset &completeDataset,
+    const KDDSettings &settings,
+    QString *errorMessage
+    ) const
+{
+    if (errorMessage)
+    {
+        errorMessage->clear();
+    }
+
+    auto fail = [&](const QString &message) -> bool
+    {
+        if (errorMessage)
+        {
+            *errorMessage = message;
+        }
+
+        return false;
+    };
+
+    KDDDataset trainingFirst;
+    KDDDataset testingFirst;
+
+    KDDDataset trainingSecond;
+    KDDDataset testingSecond;
+
+    KDDStatistics statisticsFirst;
+    KDDStatistics statisticsSecond;
+
+    QString splitError;
+
+    // First dataset split
+    if (!splitDataset(
+            completeDataset,
+            settings,
+            trainingFirst,
+            testingFirst,
+            statisticsFirst,
+            &splitError))
+    {
+        return fail(
+            "First dataset split failed: " +
+            splitError
+            );
+    }
+
+    // Second dataset split
+    if (!splitDataset(
+            completeDataset,
+            settings,
+            trainingSecond,
+            testingSecond,
+            statisticsSecond,
+            &splitError))
+    {
+        return fail(
+            "Second dataset split failed: " +
+            splitError
+            );
+    }
+
+    // Compare OpenCV matrices
+    auto compareMatrices =
+        [](const cv::Mat &first,
+           const cv::Mat &second) -> bool
+    {
+        if (first.empty() || second.empty())
+        {
+            return false;
+        }
+
+        if (first.rows != second.rows ||
+            first.cols != second.cols ||
+            first.type() != second.type())
+        {
+            return false;
+        }
+
+        return cv::norm(
+                   first,
+                   second,
+                   cv::NORM_INF
+                   ) == 0.0;
+    };
+
+    // Compare dataset contents
+    auto compareDatasets =
+        [&](const KDDDataset &first,
+            const KDDDataset &second,
+            const QString &datasetName) -> bool
+    {
+        if (!compareMatrices(
+                first.features,
+                second.features))
+        {
+            return fail(
+                datasetName +
+                " feature reproducibility failed."
+                );
+        }
+
+        if (!compareMatrices(
+                first.labels,
+                second.labels))
+        {
+            return fail(
+                datasetName +
+                " label reproducibility failed."
+                );
+        }
+
+        if (first.stationIds != second.stationIds)
+        {
+            return fail(
+                datasetName +
+                " station ID reproducibility failed."
+                );
+        }
+
+        if (first.featureNames != second.featureNames)
+        {
+            return fail(
+                datasetName +
+                " feature name reproducibility failed."
+                );
+        }
+
+        return true;
+    };
+
+    // Validate training dataset
+    if (!compareDatasets(
+            trainingFirst,
+            trainingSecond,
+            "Training dataset"))
+    {
+        return false;
+    }
+
+    // Validate testing dataset
+    if (!compareDatasets(
+            testingFirst,
+            testingSecond,
+            "Testing dataset"))
+    {
+        return false;
+    }
+
+    qInfo().noquote()
+        << "\n========================================";
+
+    qInfo().noquote()
+        << "     DATASET SPLIT REPRODUCIBILITY";
+
+    qInfo().noquote()
+        << "========================================";
+
+    qInfo().noquote()
+        << "Random seed      :" << settings.randomSeed;
+
+    qInfo().noquote()
+        << "Training ratio   :" << settings.trainingRatio;
+
+    qInfo().noquote()
+        << "Training records :" << trainingFirst.features.rows;
+
+    qInfo().noquote()
+        << "Testing records  :" << testingFirst.features.rows;
+
+    qInfo().noquote()
+        << "----------------------------------------";
+
+    qInfo().noquote()
+        << "Training features : PASS";
+
+    qInfo().noquote()
+        << "Testing features  : PASS";
+
+    qInfo().noquote()
+        << "Class labels      : PASS";
+
+    qInfo().noquote()
+        << "Station IDs       : PASS";
+
+    qInfo().noquote()
+        << "Feature names     : PASS";
+
+    qInfo().noquote()
+        << "----------------------------------------";
+
+    qInfo().noquote()
+        << "Split reproducibility: PASSED";
+
+    qInfo().noquote()
+        << "========================================";
+
+    return true;
+}
+
+// =====================================================
+// Data Leakage Validation
+// =====================================================
+
+bool KDDManager::validateDataLeakage(
+    const KDDResult &result,
+    QString *errorMessage
+    ) const
+{
+    if (errorMessage)
+    {
+        errorMessage->clear();
+    }
+
+    auto fail = [&](const QString &message) -> bool
+    {
+        if (errorMessage)
+        {
+            *errorMessage = message;
+        }
+
+        return false;
+    };
+
+    const KDDDataset &training =
+        result.trainingDataset;
+
+    const KDDDataset &testing =
+        result.testingDataset;
+
+    // Step 1: Validate dataset structure
+
+    auto validateDataset =
+        [&](const KDDDataset &dataset) -> bool
+    {
+        if (dataset.features.empty() ||
+            dataset.labels.empty() ||
+            dataset.features.type() != CV_32F ||
+            dataset.labels.type() != CV_32S ||
+            dataset.features.cols != featureCount() ||
+            dataset.labels.cols != 1 ||
+            dataset.features.rows != dataset.labels.rows)
+        {
+            return false;
+        }
+
+        for (int row = 0;
+             row < dataset.features.rows;
+             ++row)
+        {
+            const int label =
+                dataset.labels.at<int>(row, 0);
+
+            if (label != 0 && label != 1)
+            {
+                return false;
+            }
+
+            for (int col = 0;
+                 col < dataset.features.cols;
+                 ++col)
+            {
+                if (!std::isfinite(
+                        dataset.features.at<float>(
+                            row, col)))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    };
+
+    if (!validateDataset(training) ||
+        !validateDataset(testing))
+    {
+        return fail(
+            "Invalid dataset structure for "
+            "data leakage validation."
+            );
+    }
+
+    // Step 2: Create a key from feature values
+
+    auto createFeatureKey =
+        [](const KDDDataset &dataset,
+           int row) -> QByteArray
+    {
+        QByteArray key;
+
+        QDataStream stream(
+            &key,
+            QIODevice::WriteOnly
+            );
+
+        stream.setFloatingPointPrecision(
+            QDataStream::SinglePrecision
+            );
+
+        for (int col = 0;
+             col < dataset.features.cols;
+             ++col)
+        {
+            float value =
+                dataset.features.at<float>(
+                    row,
+                    col
+                    );
+
+            // Treat positive and negative zero equally.
+            if (value == 0.0f)
+            {
+                value = 0.0f;
+            }
+
+            stream << value;
+        }
+
+        return key;
+    };
+
+    // Step 3: Index training feature vectors
+
+    QHash<QByteArray, QSet<int>> trainingFeatureMap;
+
+    trainingFeatureMap.reserve(
+        training.features.rows
+        );
+
+    int trainingDuplicateRows = 0;
+
+    for (int row = 0;
+         row < training.features.rows;
+         ++row)
+    {
+        const QByteArray key =
+            createFeatureKey(training, row);
+
+        const int label =
+            training.labels.at<int>(row, 0);
+
+        if (trainingFeatureMap.contains(key))
+        {
+            trainingDuplicateRows++;
+        }
+
+        trainingFeatureMap[key].insert(label);
+    }
+
+    // Step 4: Compare testing feature vectors
+
+    QSet<QByteArray> testingFeatureKeys;
+    QSet<QByteArray> sharedFeatureKeys;
+
+    int testingDuplicateRows = 0;
+    int overlappingTestingRows = 0;
+
+    int sameLabelOnlyRows = 0;
+    int differentLabelOnlyRows = 0;
+    int mixedLabelRows = 0;
+
+    for (int row = 0;
+         row < testing.features.rows;
+         ++row)
+    {
+        const QByteArray key =
+            createFeatureKey(testing, row);
+
+        const int label =
+            testing.labels.at<int>(row, 0);
+
+        // Detect duplicates within testing dataset
+
+        if (testingFeatureKeys.contains(key))
+        {
+            testingDuplicateRows++;
+        }
+
+        testingFeatureKeys.insert(key);
+
+        // Detect overlap between training and testing
+
+        const auto iterator =
+            trainingFeatureMap.constFind(key);
+
+        if (iterator ==
+            trainingFeatureMap.constEnd())
+        {
+            continue;
+        }
+
+        overlappingTestingRows++;
+
+        sharedFeatureKeys.insert(key);
+
+        const QSet<int> &trainingLabels =
+            iterator.value();
+
+        const bool sameLabel =
+            trainingLabels.contains(label);
+
+        const bool differentLabel =
+            trainingLabels.contains(1 - label);
+
+        if (sameLabel && differentLabel)
+        {
+            mixedLabelRows++;
+        }
+        else if (sameLabel)
+        {
+            sameLabelOnlyRows++;
+        }
+        else
+        {
+            differentLabelOnlyRows++;
+        }
+    }
+
+    // Step 5: Calculate overlap percentage
+
+    const double overlapPercentage =
+        100.0 *
+        static_cast<double>(
+            overlappingTestingRows
+            ) /
+        static_cast<double>(
+            testing.features.rows
+            );
+
+    // Step 6: Report validation results
+
+    qInfo().noquote()
+        << "\n========================================";
+
+    qInfo().noquote()
+        << "     AGRITECH DATA LEAKAGE VALIDATION";
+
+    qInfo().noquote()
+        << "========================================";
+
+    qInfo().noquote()
+        << "Training records          :"
+        << training.features.rows;
+
+    qInfo().noquote()
+        << "Testing records           :"
+        << testing.features.rows;
+
+    qInfo().noquote()
+        << "----------------------------------------";
+
+    qInfo().noquote()
+        << "Unique training features  :"
+        << trainingFeatureMap.size();
+
+    qInfo().noquote()
+        << "Unique testing features   :"
+        << testingFeatureKeys.size();
+
+    qInfo().noquote()
+        << "Training duplicate rows   :"
+        << trainingDuplicateRows;
+
+    qInfo().noquote()
+        << "Testing duplicate rows    :"
+        << testingDuplicateRows;
+
+    qInfo().noquote()
+        << "----------------------------------------";
+
+    qInfo().noquote()
+        << "Shared feature vectors    :"
+        << sharedFeatureKeys.size();
+
+    qInfo().noquote()
+        << "Overlapping testing rows  :"
+        << overlappingTestingRows;
+
+    qInfo().noquote()
+        << "Same label only           :"
+        << sameLabelOnlyRows;
+
+    qInfo().noquote()
+        << "Different label only      :"
+        << differentLabelOnlyRows;
+
+    qInfo().noquote()
+        << "Mixed training labels     :"
+        << mixedLabelRows;
+
+    qInfo().noquote()
+        << "Feature overlap ratio     :"
+        << QString::number(
+               overlapPercentage,
+               'f',
+               4
+               ) + "%";
+
+    qInfo().noquote()
+        << "----------------------------------------";
+
+    if (overlappingTestingRows > 0)
+    {
+        qWarning().noquote()
+            << "Exact feature overlap: DETECTED";
+
+        qWarning().noquote()
+            << "Potential data leakage requires investigation.";
+    }
+    else
+    {
+        qInfo().noquote()
+            << "Exact feature overlap: NOT DETECTED";
+    }
+
+    qInfo().noquote()
+        << "Duplicate feature analysis: COMPLETED";
+
+    qInfo().noquote()
+        << "========================================\n";
 
     return true;
 }
